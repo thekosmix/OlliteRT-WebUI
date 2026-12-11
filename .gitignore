@@ -1,0 +1,13 @@
+# Local secrets & user-specific MCP/server configs
+.env
+.env.*
+!.env.example
+mcp.json
+config.local.json
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."],
+      "env": {},
+      "enabled": true,
+      "autoApprove": false,
+      "disabledTools": []
+    },
+    "remote-example": {
+      "transport": "http",
+      "url": "http://localhost:3001/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_MCP_TOKEN"
+      },
+      "enabled": false,
+      "autoApprove": false,
+      "disabledTools": []
+    }
+  }
+}
