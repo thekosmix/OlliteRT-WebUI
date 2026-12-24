@@ -681,6 +681,39 @@ def make_handler(mcp_manager: McpManager, default_upstream: str, default_api_key
             self.end_headers()
             self.wfile.write(data)
 
+        def _serve_static(self, req_path: str) -> None:
+            static_root = (BASE_DIR / "static").resolve()
+            rel = urllib.parse.unquote(req_path[len("/static/"):]).lstrip("/")
+            if not rel or "\x00" in rel:
+                self.send_error(404)
+                return
+            try:
+                target = (static_root / rel).resolve()
+                target.relative_to(static_root)
+            except ValueError:
+                self.send_error(403, "Forbidden")
+                return
+            if not target.is_file():
+                self.send_error(404)
+                return
+            mime_map = {
+                ".css": "text/css; charset=utf-8",
+                ".js": "text/javascript; charset=utf-8",
+                ".mjs": "text/javascript; charset=utf-8",
+                ".json": "application/json; charset=utf-8",
+                ".svg": "image/svg+xml",
+                ".png": "image/png",
+                ".ico": "image/x-icon",
+            }
+            content_type = mime_map.get(target.suffix.lower(), "application/octet-stream")
+            data = target.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(data)
+
         def _proxy_llm(self, method: str) -> None:
             target_base = (self.headers.get("X-Target-Base-URL") or default_upstream).strip().rstrip("/")
             if not target_base:
@@ -827,6 +860,8 @@ def make_handler(mcp_manager: McpManager, default_upstream: str, default_api_key
 
             if path in ("/", "/index.html"):
                 self._serve_index()
+            elif path.startswith("/static/"):
+                self._serve_static(path)
             elif path == "/api/defaults":
                 self._send_json(
                     200,
