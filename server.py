@@ -715,10 +715,43 @@ def make_handler(mcp_manager: McpManager, default_upstream: str, default_api_key
 
             conn_cls = http.client.HTTPSConnection if parsed.scheme == "https" else http.client.HTTPConnection
             port = parsed.port or (443 if parsed.scheme == "https" else 80)
-            conn = conn_cls(parsed.hostname, port, timeout=300)
+            conn: http.client.HTTPConnection | None = None
+            headers_sent = False
+            chunked_started = False
+            is_stream = False
+
+            def write_chunk(data: bytes) -> None:
+                if data:
+                    self.wfile.write(f"{len(data):x}\r\n".encode("ascii"))
+                    self.wfile.write(data)
+                    self.wfile.write(b"\r\n")
+                else:
+                    self.wfile.write(b"0\r\n\r\n")
+                self.wfile.flush()
+
             try:
-                conn.request(method, upstream_path, body=body, headers=fwd_headers)
-                resp = conn.getresponse()
+                resp = None
+                last_conn_err: Exception | None = None
+                for attempt in range(3):
+                    conn = conn_cls(parsed.hostname, port, timeout=300)
+                    try:
+                        conn.request(method, upstream_path, body=body, headers=fwd_headers)
+                        resp = conn.getresponse()
+                        break
+                    except (http.client.RemoteDisconnected, ConnectionResetError, BrokenPipeError) as exc:
+                        last_conn_err = exc
+                        try:
+                            conn.close()
+                        except Exception:
+                            pass
+                        conn = None
+                        if attempt < 2:
+                            time.sleep(0.5 * (attempt + 1))
+                            continue
+                        raise
+                if resp is None:
+                    raise last_conn_err or McpError("No response from upstream")
+
                 ct = resp.getheader("Content-Type") or "application/octet-stream"
                 is_stream = "text/event-stream" in ct.lower()
                 cl = resp.getheader("Content-Length")
@@ -726,31 +759,67 @@ def make_handler(mcp_manager: McpManager, default_upstream: str, default_api_key
                 self.send_response(resp.status, resp.reason)
                 self.send_header("Content-Type", ct)
                 self.send_header("Cache-Control", "no-cache")
+                if is_stream:
+                    self.send_header("X-Accel-Buffering", "no")
 
                 if cl and not is_stream:
                     raw = resp.read()
                     self.send_header("Content-Length", str(len(raw)))
                     self.end_headers()
-                    self.wfile.write(raw)
+                    headers_sent = True
+                    try:
+                        self.wfile.write(raw)
+                        self.wfile.flush()
+                    except (BrokenPipeError, ConnectionResetError):
+                        return
                 else:
                     self.send_header("Transfer-Encoding", "chunked")
                     self.end_headers()
+                    headers_sent = True
+                    chunked_started = True
                     while True:
-                        chunk = resp.read(256)
+                        try:
+                            chunk = resp.read1(4096)
+                        except http.client.IncompleteRead as inc:
+                            if inc.partial:
+                                try:
+                                    write_chunk(inc.partial)
+                                except (BrokenPipeError, ConnectionResetError):
+                                    return
+                            raise McpError(f"Upstream stream closed prematurely: {inc}") from inc
                         if not chunk:
                             break
-                        self.wfile.write(f"{len(chunk):x}\r\n".encode("ascii"))
-                        self.wfile.write(chunk)
-                        self.wfile.write(b"\r\n")
-                        self.wfile.flush()
-                    self.wfile.write(b"0\r\n\r\n")
-                    self.wfile.flush()
-            except (BrokenPipeError, ConnectionResetError):
-                pass
+                        try:
+                            write_chunk(chunk)
+                        except (BrokenPipeError, ConnectionResetError):
+                            # Client aborted (e.g. user clicked Stop)
+                            return
+                    try:
+                        write_chunk(b"")
+                    except (BrokenPipeError, ConnectionResetError):
+                        return
             except Exception as exc:
-                self._send_json(502, {"error": f"Upstream proxy error: {exc}"})
+                sys.stderr.write(f"[OlliteRT-WebUI] Upstream proxy error ({method} {upstream_path}): {exc}\n")
+                if not headers_sent:
+                    try:
+                        self._send_json(502, {"error": f"Upstream proxy error: {exc}"})
+                    except (BrokenPipeError, ConnectionResetError):
+                        pass
+                elif chunked_started and is_stream:
+                    err_evt = (
+                        f"\nevent: proxy_error\n"
+                        f"data: {json.dumps({'error': f'Upstream stream interrupted: {exc}'})}\n\n"
+                    ).encode("utf-8")
+                    try:
+                        write_chunk(err_evt)
+                        write_chunk(b"")
+                    except (BrokenPipeError, ConnectionResetError):
+                        pass
+                else:
+                    self.close_connection = True
             finally:
-                conn.close()
+                if conn is not None:
+                    conn.close()
 
         def do_GET(self) -> None:
             parsed = urllib.parse.urlparse(self.path)

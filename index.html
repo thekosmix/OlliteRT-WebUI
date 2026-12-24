@@ -405,6 +405,195 @@
       white-space: pre-wrap;
     }
     .tool-approval-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tool-card.streaming { border-color: rgba(88,166,255,.45); }
+
+    /* Step Notes, Status Banners & Stream Diagnostics */
+    .step-note {
+      margin: 8px 0;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(139,148,158,.08);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .step-note.warn {
+      border-color: rgba(210,153,34,.45);
+      background: rgba(210,153,34,.10);
+      color: #e3b341;
+    }
+    .step-note.error {
+      border-color: rgba(248,81,73,.45);
+      background: rgba(248,81,73,.10);
+      color: #ff7b72;
+    }
+    .step-note.info {
+      border-color: rgba(88,166,255,.35);
+      background: rgba(88,166,255,.08);
+      color: #a5d6ff;
+    }
+    .diag-details {
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .diag-details summary {
+      cursor: pointer;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .diag-details summary:hover { color: var(--text); }
+    .diag-table-wrap {
+      margin-top: 6px;
+      overflow-x: auto;
+      max-inline-size: 100%;
+      border: 1px solid rgba(48,54,61,.6);
+      border-radius: 8px;
+      background: rgba(13,17,23,.55);
+      container-type: inline-size;
+    }
+    .diag-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .diag-table th, .diag-table td {
+      text-align: left;
+      padding: 5px 8px;
+      border-bottom: 1px solid rgba(48,54,61,.6);
+      vertical-align: top;
+      white-space: nowrap;
+    }
+    .diag-table tbody tr:last-child td,
+    .diag-table tbody tr:last-child th { border-bottom: 0; }
+    .diag-table thead th {
+      position: sticky;
+      inset-block-start: 0;
+      background: #131820;
+      color: var(--muted);
+      font-weight: 600;
+      z-index: 1;
+    }
+    .diag-table th.diag-status-col,
+    .diag-table td.diag-status-col {
+      white-space: normal;
+      min-width: 140px;
+      max-width: 360px;
+      overflow-wrap: anywhere;
+    }
+    .diag-err-details summary {
+      cursor: pointer;
+      color: #ff7b72;
+      font-size: 11px;
+      list-style-position: inside;
+    }
+    .diag-err-details pre {
+      margin: 5px 0 0;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: #070a0f;
+      border: 1px solid #21262d;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 160px;
+      overflow-y: auto;
+      font-size: 10.5px;
+      color: #c9d1d9;
+    }
+    @container (width < 520px) {
+      .diag-table, .diag-table thead, .diag-table tbody, .diag-table tr, .diag-table th, .diag-table td {
+        display: block;
+      }
+      .diag-table thead { display: none; }
+      .diag-table tr {
+        padding: 6px 8px;
+        border-bottom: 1px solid rgba(48,54,61,.8);
+      }
+      .diag-table td {
+        border-bottom: 0;
+        padding: 2px 0;
+        white-space: normal;
+      }
+      .diag-table td.diag-status-col { max-width: none; }
+      .diag-table td[data-label]::before {
+        content: attr(data-label) ": ";
+        color: var(--muted);
+        font-weight: 600;
+      }
+    }
+
+    /* Math / LaTeX Rendering */
+    .math-inline {
+      font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", Georgia, "Times New Roman", serif;
+      font-size: 1.04em;
+      padding: 0 2px;
+      color: #f0f6fc;
+      white-space: normal;
+    }
+    .math-block {
+      font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", Georgia, "Times New Roman", serif;
+      font-size: 1.12em;
+      margin: 10px 0;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(110,118,129,.10);
+      border: 1px solid rgba(48,54,61,.75);
+      overflow-x: auto;
+      text-align: center;
+      color: #f0f6fc;
+    }
+    .math-var { font-style: italic; }
+    .math-rm { font-style: normal; }
+    .math-bf { font-weight: 700; font-style: normal; }
+    .math-op-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 2px;
+    }
+    .math-op-sym { font-style: normal; font-size: 1.25em; }
+    .math-op-word { font-style: normal; font-size: 0.96em; }
+    .math-op-sup, .math-op-sub { font-size: 0.68em; line-height: 1.1; }
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.9em;
+      line-height: 1.15;
+    }
+    .math-frac-num { border-bottom: 1px solid currentColor; padding: 0 3px 1px; }
+    .math-frac-den { padding: 1px 3px 0; }
+    .math-sqrt { display: inline-flex; align-items: baseline; }
+    .math-sqrt-rad { margin-right: 1px; }
+    .math-sqrt-body { border-top: 1px solid currentColor; padding: 0 2px; }
+    .math-inline sub, .math-inline sup, .math-block sub, .math-block sup {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+    .tool-stdin-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 3px;
+      font-family: var(--font-sans);
+    }
+    .msg-bubble .tool-cards { margin: 8px 0; }
+    .msg-bubble .tool-cards:first-child { margin-top: 0; }
+    .msg-bubble .tool-cards:last-child { margin-bottom: 0; }
 
     /* Code blocks + accessible copy */
     .code-block {
@@ -775,7 +964,7 @@
         </div>
 
         <div class="field">
-          <label for="param-mcp-rounds">Max MCP Tool Rounds <output id="out-mcp-rounds">5</output></label>
+          <label for="param-mcp-rounds">Max MCP Tool Rounds <output id="out-mcp-rounds">8</output></label>
           <input id="param-mcp-rounds" type="range" min="1" max="15" step="1" />
         </div>
       </div>
@@ -963,7 +1152,7 @@
       seed: "",
       stop: "",
       jsonMode: false,
-      maxMcpRounds: 5
+      maxMcpRounds: 8
     };
 
     let serverDefaults = { version: "1.0.0", defaultBaseUrl: "", hasEnvApiKey: false };
@@ -1177,25 +1366,411 @@
       return out;
     }
 
+    function stripModelControlTokens(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/<\|?channel\|?>(?:thought\b\s*)?/gi, "")
+        .replace(/<\|?turn\|?>(?:model|user|thought|system)?/gi, "")
+        .replace(/<\|?(?:start_of_turn|end_of_turn)\|?>(?:model|user|system)?/gi, "")
+        .replace(/<\|?(?:thought|eos|bos|tool_response)\|?>/gi, "")
+        .replace(/<\|tool_call>|<tool_call\|>|<\|tool_call\|>/gi, "");
+    }
+
     function splitThinking(content, explicitReasoning = "") {
-      let reasoning = explicitReasoning || "";
+      let reasoning = stripModelControlTokens(explicitReasoning || "");
       let body = content || "";
 
       // Extract closed <think>...</think> blocks
       body = body.replace(/<think>([\s\S]*?)<\/think>/gi, (_, inner) => {
-        if (inner.trim()) reasoning = (reasoning ? reasoning + "\n\n" : "") + inner.trim();
+        const cleaned = stripModelControlTokens(inner).trim();
+        if (cleaned) reasoning = (reasoning ? reasoning + "\n\n" : "") + cleaned;
+        return "";
+      });
+
+      // Extract Gemma 4 closed <|channel>thought ... <channel|> blocks
+      body = body.replace(/<\|channel>\s*thought\b([\s\S]*?)<channel\|>/gi, (_, inner) => {
+        const cleaned = stripModelControlTokens(inner).trim();
+        if (cleaned) reasoning = (reasoning ? reasoning + "\n\n" : "") + cleaned;
         return "";
       });
 
       // Handle unclosed <think> during live streaming
-      const openIdx = body.search(/<think>/i);
-      if (openIdx !== -1) {
-        const tail = body.slice(openIdx + 7);
-        body = body.slice(0, openIdx);
+      const openThinkIdx = body.search(/<think>/i);
+      if (openThinkIdx !== -1) {
+        const tail = stripModelControlTokens(body.slice(openThinkIdx + 7));
+        body = body.slice(0, openThinkIdx);
         if (tail) reasoning = (reasoning ? reasoning + "\n\n" : "") + tail;
       }
 
+      // Handle unclosed Gemma 4 <|channel>thought during live streaming
+      const openChanMatch = body.match(/<\|channel>\s*thought\b/i);
+      if (openChanMatch && openChanMatch.index !== undefined) {
+        const tail = stripModelControlTokens(body.slice(openChanMatch.index + openChanMatch[0].length));
+        body = body.slice(0, openChanMatch.index);
+        if (tail) reasoning = (reasoning ? reasoning + "\n\n" : "") + tail;
+      }
+
+      body = stripModelControlTokens(body);
       return { reasoning: reasoning.trim(), body: body.trim() };
+    }
+
+    // -----------------------------------------------------------------------
+    // Zero-Dependency LaTeX Math Renderer (inline & display)
+    // -----------------------------------------------------------------------
+    const LATEX_SYMBOLS = {
+      le: "≤", leq: "≤", ge: "≥", geq: "≥", ne: "≠", neq: "≠",
+      approx: "≈", equiv: "≡", sim: "∼", simeq: "≃", cong: "≅", propto: "∝",
+      lt: "<", gt: ">", ll: "≪", gg: "≫",
+      pm: "±", mp: "∓", times: "×", cdot: "·", div: "÷", ast: "∗", star: "⋆",
+      oplus: "⊕", otimes: "⊗", circ: "∘", bullet: "•",
+      infty: "∞", partial: "∂", nabla: "∇",
+      ldots: "…", dots: "…", cdots: "⋯", vdots: "⋮", ddots: "⋱",
+      in: "∈", notin: "∉", ni: "∋", subset: "⊂", subseteq: "⊆", supset: "⊃", supseteq: "⊇",
+      cup: "∪", cap: "∩", setminus: "∖", emptyset: "∅", varnothing: "∅",
+      forall: "∀", exists: "∃", nexists: "∄", neg: "¬", lnot: "¬", land: "∧", lor: "∨",
+      to: "→", rightarrow: "→", leftarrow: "←", leftrightarrow: "↔",
+      Rightarrow: "⇒", Leftarrow: "⇐", Leftrightarrow: "⇔", iff: "⟺", implies: "⟹", mapsto: "↦",
+      lfloor: "⌊", rfloor: "⌋", lceil: "⌈", rceil: "⌉", langle: "⟨", rangle: "⟩",
+      mid: "∣", parallel: "∥", perp: "⊥", angle: "∠",
+      alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", varepsilon: "ε",
+      zeta: "ζ", eta: "η", theta: "θ", vartheta: "ϑ", iota: "ι", kappa: "κ",
+      lambda: "λ", mu: "μ", nu: "ν", xi: "ξ", pi: "π", varpi: "ϖ",
+      rho: "ρ", varrho: "ϱ", sigma: "σ", varsigma: "ς", tau: "τ", upsilon: "υ",
+      phi: "φ", varphi: "ϕ", chi: "χ", psi: "ψ", omega: "ω",
+      Gamma: "Γ", Delta: "Δ", Theta: "Θ", Lambda: "Λ", Xi: "Ξ", Pi: "Π",
+      Sigma: "Σ", Upsilon: "Υ", Phi: "Φ", Psi: "Ψ", Omega: "Ω",
+      mathbb: "", quad: " ", qquad: "  "
+    };
+
+    const LATEX_BIG_OPS = {
+      sum: { sym: "∑", isWord: false },
+      prod: { sym: "∏", isWord: false },
+      coprod: { sym: "∐", isWord: false },
+      int: { sym: "∫", isWord: false },
+      bigcup: { sym: "⋃", isWord: false },
+      bigcap: { sym: "⋂", isWord: false },
+      bigoplus: { sym: "⨁", isWord: false },
+      max: { sym: "max", isWord: true },
+      min: { sym: "min", isWord: true },
+      lim: { sym: "lim", isWord: true },
+      sup: { sym: "sup", isWord: true },
+      inf: { sym: "inf", isWord: true },
+      argmax: { sym: "arg max", isWord: true },
+      argmin: { sym: "arg min", isWord: true }
+    };
+
+    const LATEX_FUNC_NAMES = new Set([
+      "log", "ln", "exp", "sin", "cos", "tan", "cot", "sec", "csc",
+      "arcsin", "arccos", "arctan", "sinh", "cosh", "tanh",
+      "gcd", "lcm", "det", "dim", "ker", "deg", "Pr", "mod", "bmod", "pmod"
+    ]);
+
+    const LATEX_BB_MAP = { N: "ℕ", Z: "ℤ", Q: "ℚ", R: "ℝ", C: "ℂ", E: "𝔼", P: "ℙ" };
+
+    function renderLatexExpr(rawTex, isDisplay = false) {
+      const src = String(rawTex || "").trim();
+      if (!src) return "";
+      let pos = 0;
+      const len = src.length;
+
+      function skipWs() {
+        while (pos < len && /\s/.test(src[pos])) pos++;
+      }
+
+      function readGroupOrAtom() {
+        skipWs();
+        if (pos >= len) return "";
+        if (src[pos] === "{") {
+          pos++;
+          let depth = 1;
+          const start = pos;
+          while (pos < len && depth > 0) {
+            if (src[pos] === "\\" && pos + 1 < len) { pos += 2; continue; }
+            if (src[pos] === "{") depth++;
+            else if (src[pos] === "}") depth--;
+            if (depth > 0) pos++;
+          }
+          const inner = src.slice(start, pos);
+          if (pos < len && src[pos] === "}") pos++;
+          return inner;
+        }
+        if (src[pos] === "\\") {
+          const start = pos;
+          pos++;
+          if (pos < len && /[a-zA-Z]/.test(src[pos])) {
+            while (pos < len && /[a-zA-Z]/.test(src[pos])) pos++;
+          } else if (pos < len) {
+            pos++;
+          }
+          return src.slice(start, pos);
+        }
+        return src[pos++];
+      }
+
+      function parseSubSup() {
+        let sub = null;
+        let sup = null;
+        while (true) {
+          const saved = pos;
+          skipWs();
+          if (pos < len && (src[pos] === "_" || src[pos] === "^")) {
+            const kind = src[pos++];
+            const raw = readGroupOrAtom();
+            const rendered = parseSeq(raw);
+            if (kind === "_") sub = rendered;
+            else sup = rendered;
+          } else {
+            pos = saved;
+            break;
+          }
+        }
+        return { sub, sup };
+      }
+
+      function parseSeq(text) {
+        const prevPos = pos;
+        const innerRenderer = renderLatexInner(text, isDisplay);
+        pos = prevPos;
+        return innerRenderer;
+      }
+
+      function renderLatexInner(input, displayMode) {
+        let i = 0;
+        const n = input.length;
+        let html = "";
+
+        const peekWs = () => { while (i < n && /\s/.test(input[i])) i++; };
+        const readArg = () => {
+          peekWs();
+          if (i >= n) return "";
+          if (input[i] === "{") {
+            i++;
+            let depth = 1;
+            const st = i;
+            while (i < n && depth > 0) {
+              if (input[i] === "\\" && i + 1 < n) { i += 2; continue; }
+              if (input[i] === "{") depth++;
+              else if (input[i] === "}") depth--;
+              if (depth > 0) i++;
+            }
+            const out = input.slice(st, i);
+            if (i < n && input[i] === "}") i++;
+            return out;
+          }
+          if (input[i] === "\\") {
+            const st = i;
+            i++;
+            if (i < n && /[a-zA-Z]/.test(input[i])) {
+              while (i < n && /[a-zA-Z]/.test(input[i])) i++;
+            } else if (i < n) {
+              i++;
+            }
+            return input.slice(st, i);
+          }
+          return input[i++];
+        };
+
+        const readScripts = () => {
+          let sub = null;
+          let sup = null;
+          while (true) {
+            const saved = i;
+            peekWs();
+            if (i < n && (input[i] === "_" || input[i] === "^")) {
+              const kind = input[i++];
+              const arg = readArg();
+              const rendered = renderLatexInner(arg, false);
+              if (kind === "_") sub = rendered;
+              else sup = rendered;
+            } else {
+              i = saved;
+              break;
+            }
+          }
+          return { sub, sup };
+        };
+
+        const appendScripts = (base, scripts, stackedOp = null) => {
+          if (stackedOp && (scripts.sub !== null || scripts.sup !== null)) {
+            const cls = stackedOp.isWord ? "math-op-word" : "math-op-sym";
+            return (
+              `<span class="math-op-wrap">` +
+              (scripts.sup !== null ? `<span class="math-op-sup">${scripts.sup}</span>` : "") +
+              `<span class="${cls}">${escapeHtml(stackedOp.sym)}</span>` +
+              (scripts.sub !== null ? `<span class="math-op-sub">${scripts.sub}</span>` : "") +
+              `</span>`
+            );
+          }
+          let res = base;
+          if (scripts.sub !== null) res += `<sub>${scripts.sub}</sub>`;
+          if (scripts.sup !== null) res += `<sup>${scripts.sup}</sup>`;
+          return res;
+        };
+
+        while (i < n) {
+          const ch = input[i];
+          if (/\s/.test(ch)) {
+            if (!html.endsWith(" ") && html.length > 0) html += " ";
+            while (i < n && /\s/.test(input[i])) i++;
+            continue;
+          }
+          if (ch === "{") {
+            const grp = readArg();
+            const scripts = readScripts();
+            html += appendScripts(renderLatexInner(grp, false), scripts);
+            continue;
+          }
+          if (ch === "}" || ch === "&") {
+            i++;
+            continue;
+          }
+          if (ch === "_" || ch === "^") {
+            const scripts = readScripts();
+            html += appendScripts("", scripts);
+            continue;
+          }
+          if (ch === "\\") {
+            i++;
+            if (i >= n) break;
+            if (!/[a-zA-Z]/.test(input[i])) {
+              const esc = input[i++];
+              if (esc === "\\" ) html += "<br>";
+              else if (esc === "," || esc === ";" || esc === ":" || esc === " ") html += "&#8201;";
+              else if (esc === "!") { /* thin negative space - omit */ }
+              else html += escapeHtml(esc);
+              continue;
+            }
+            const cmdStart = i;
+            while (i < n && /[a-zA-Z]/.test(input[i])) i++;
+            const cmd = input.slice(cmdStart, i);
+
+            if (cmd === "left" || cmd === "right" || cmd === "big" || cmd === "Big" || cmd === "bigg" || cmd === "Bigg") {
+              peekWs();
+              if (i < n && input[i] === ".") { i++; continue; }
+              continue;
+            }
+            if (cmd === "frac" || cmd === "dfrac" || cmd === "tfrac") {
+              const num = renderLatexInner(readArg(), false);
+              const den = renderLatexInner(readArg(), false);
+              const scripts = readScripts();
+              html += appendScripts(
+                `<span class="math-frac"><span class="math-frac-num">${num}</span><span class="math-frac-den">${den}</span></span>`,
+                scripts
+              );
+              continue;
+            }
+            if (cmd === "sqrt") {
+              peekWs();
+              let rootHtml = "";
+              if (i < n && input[i] === "[") {
+                i++;
+                const rStart = i;
+                while (i < n && input[i] !== "]") i++;
+                rootHtml = `<sup>${renderLatexInner(input.slice(rStart, i), false)}</sup>`;
+                if (i < n && input[i] === "]") i++;
+              }
+              const body = renderLatexInner(readArg(), false);
+              const scripts = readScripts();
+              html += appendScripts(
+                `<span class="math-sqrt">${rootHtml}<span class="math-sqrt-rad">√</span><span class="math-sqrt-body">${body}</span></span>`,
+                scripts
+              );
+              continue;
+            }
+            if (cmd === "text" || cmd === "textrm" || cmd === "mathrm" || cmd === "operatorname") {
+              const arg = readArg();
+              const scripts = readScripts();
+              html += appendScripts(`<span class="math-rm">${escapeHtml(arg)}</span>`, scripts);
+              continue;
+            }
+            if (cmd === "mathbf" || cmd === "textbf" || cmd === "boldsymbol") {
+              const arg = readArg();
+              const scripts = readScripts();
+              html += appendScripts(`<span class="math-bf">${renderLatexInner(arg, false)}</span>`, scripts);
+              continue;
+            }
+            if (cmd === "mathbb") {
+              const arg = readArg().trim();
+              const mapped = arg.split("").map((c) => LATEX_BB_MAP[c] || c).join("");
+              const scripts = readScripts();
+              html += appendScripts(`<span class="math-rm">${escapeHtml(mapped)}</span>`, scripts);
+              continue;
+            }
+            if (cmd === "mathcal" || cmd === "mathit" || cmd === "mathsf" || cmd === "mathtt") {
+              const arg = readArg();
+              const scripts = readScripts();
+              html += appendScripts(renderLatexInner(arg, false), scripts);
+              continue;
+            }
+            if (LATEX_BIG_OPS[cmd]) {
+              const op = LATEX_BIG_OPS[cmd];
+              const scripts = readScripts();
+              const base = `<span class="${op.isWord ? "math-op-word" : "math-op-sym"}">${escapeHtml(op.sym)}</span>`;
+              html += appendScripts(base, scripts, op);
+              continue;
+            }
+            if (LATEX_FUNC_NAMES.has(cmd)) {
+              const scripts = readScripts();
+              const label = cmd === "bmod" ? " mod " : cmd === "pmod" ? " (mod " + renderLatexInner(readArg(), false) + ")" : cmd;
+              html += appendScripts(`<span class="math-rm">${cmd === "pmod" ? label : escapeHtml(label)}</span>`, scripts);
+              continue;
+            }
+            if (Object.prototype.hasOwnProperty.call(LATEX_SYMBOLS, cmd)) {
+              const scripts = readScripts();
+              const sym = LATEX_SYMBOLS[cmd];
+              const isRel = /^(le|leq|ge|geq|ne|neq|approx|equiv|sim|in|notin|subset|subseteq|to|rightarrow|leftarrow|Rightarrow|iff|implies|times|cdot|pm|mp|div)$/.test(cmd);
+              const padded = isRel ? ` ${escapeHtml(sym)} ` : escapeHtml(sym);
+              html += appendScripts(padded, scripts);
+              continue;
+            }
+            // Fallback for unknown TeX commands: render clean name without ugly backslash
+            const scripts = readScripts();
+            html += appendScripts(`<span class="math-rm">${escapeHtml(cmd)}</span>`, scripts);
+            continue;
+          }
+          if (/[a-zA-Z]/.test(ch)) {
+            // Single letter variables italicized, multi-letter identifiers kept tidy
+            const st = i;
+            while (i < n && /[a-zA-Z]/.test(input[i])) i++;
+            const word = input.slice(st, i);
+            const scripts = readScripts();
+            const base = word.length === 1
+              ? `<span class="math-var">${escapeHtml(word)}</span>`
+              : `<span class="math-var">${escapeHtml(word)}</span>`;
+            html += appendScripts(base, scripts);
+            continue;
+          }
+          if (/[0-9]/.test(ch)) {
+            const st = i;
+            while (i < n && /[0-9.]/.test(input[i])) i++;
+            const num = input.slice(st, i);
+            const scripts = readScripts();
+            html += appendScripts(escapeHtml(num), scripts);
+            continue;
+          }
+          // Punctuation / brackets / operators
+          i++;
+          const scripts = readScripts();
+          const sym = ch === "-" ? "−" : ch;
+          const isBin = ch === "=" || ch === "+" || ch === "<" || ch === ">";
+          html += appendScripts(isBin ? ` ${escapeHtml(sym)} ` : escapeHtml(sym), scripts);
+        }
+        return html.replace(/\s{2,}/g, " ").trim();
+      }
+
+      const rendered = renderLatexInner(src, isDisplay);
+      return isDisplay
+        ? `<div class="math-block">${rendered}</div>`
+        : `<span class="math-inline">${rendered}</span>`;
+    }
+
+    function looksLikeInlineMath(expr) {
+      const s = expr.trim();
+      if (!s || s.length > 260) return false;
+      // Avoid matching currency spans like "$5 and $10" (starts with number followed by plain words)
+      if (/^\d[\d,.]*\s+[a-zA-Z]{2,}/.test(s)) return false;
+      // Strong math signals: TeX commands, sub/superscripts, brackets/indexes, operators, or single variable
+      return /\\[a-zA-Z]+|[_^=<>+\-*/[\]()]|^[a-zA-Z0-9]$/.test(s);
     }
 
     function renderInline(rawText, urlIndex = null, repairedMap = null) {
@@ -1206,21 +1781,31 @@
         return `\uE002TOK${idx}\uE003`;
       };
 
-      // 1. Protect inline code spans first so URLs/asterisks inside code stay untouched
+      // 1. Protect inline code spans first so URLs/asterisks/math inside code stay untouched
       let s = rawText.replace(/`([^`\n]+)`/g, (_, code) => put(`<code>${escapeHtml(code)}</code>`));
 
-      // 2. Markdown links [label](https://...)
+      // 2. Render inline LaTeX math: \(...\) and $...$ (before link/italic passes so _ and * stay intact)
+      s = s.replace(/\\\(([^\\\n]|\\.)+?\\\)/g, (full) => {
+        const inner = full.slice(2, -2);
+        return inner.trim() ? put(renderLatexExpr(inner, false)) : full;
+      });
+      s = s.replace(/(?<!\\)\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\d)/g, (full, inner) => {
+        if (!looksLikeInlineMath(inner)) return full;
+        return put(renderLatexExpr(inner, false));
+      });
+
+      // 3. Markdown links [label](https://...)
       s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) =>
         put(renderLinkHtml(url, label, urlIndex, repairedMap))
       );
 
-      // 3. Bare http(s):// URLs
+      // 4. Bare http(s):// URLs
       s = s.replace(URL_RE, (match) => {
         const { url, trailing } = splitTrailingUrlPunctuation(match);
         return put(renderLinkHtml(url, url, urlIndex, repairedMap)) + trailing;
       });
 
-      // 4. Escape remaining text, then apply bold & italic safely
+      // 5. Escape remaining text, then apply bold & italic safely
       s = escapeHtml(s);
       s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
       s = s.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
@@ -1231,7 +1816,7 @@
     function renderMarkdown(md, urlIndex = null, repairedMap = null) {
       if (!md) return "";
       const blocks = [];
-      let text = md.replace(/```([a-zA-Z0-9_+-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+      let text = stripModelControlTokens(md).replace(/```([a-zA-Z0-9_+-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
         const idx = blocks.length;
         const id = `code-${++codeBlockSeq}`;
         const label = lang ? `Copy ${lang} code` : "Copy code";
@@ -1260,6 +1845,18 @@
             `<pre><code id="${id}">${escapeHtml(code)}</code></pre>` +
           `</div>`
         );
+        return `\n\uE000BLOCK${idx}\uE001\n`;
+      });
+
+      // Block display math: $$...$$ and \[...\]
+      text = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, inner) => {
+        const idx = blocks.length;
+        blocks.push(renderLatexExpr(inner, true));
+        return `\n\uE000BLOCK${idx}\uE001\n`;
+      });
+      text = text.replace(/\\\[([\s\S]+?)\\\]/g, (_, inner) => {
+        const idx = blocks.length;
+        blocks.push(renderLatexExpr(inner, true));
         return `\n\uE000BLOCK${idx}\uE001\n`;
       });
 
@@ -1887,50 +2484,197 @@
       }
     }
 
+    function renderSingleToolCardHtml(ex, i) {
+      if (!ex) return "";
+      const cls = ex.status === "done" ? "done" : ex.status === "error" || ex.status === "denied" ? "error" : "pending";
+      const badgeCls = ex.status === "done" ? "ok" : ex.status === "error" || ex.status === "denied" ? "err" : "warn";
+      const statusText = ex.status === "done" ? `Done · ${ex.elapsedMs ?? 0}ms`
+        : ex.status === "running" ? "Running…"
+        : ex.status === "pending" ? "Awaiting approval"
+        : ex.status === "denied" ? "Denied"
+        : "Error";
+      const argsObj = ex.arguments && typeof ex.arguments === "object" && !Array.isArray(ex.arguments) ? ex.arguments : null;
+      const argsStr = typeof ex.arguments === "string" ? ex.arguments : JSON.stringify(ex.arguments || {}, null, 2);
+      const repairedBadge = ex.jsonRepaired
+        ? `<span class="badge warn" title="Escaped unescaped newlines/control chars in model JSON">JSON repaired</span>`
+        : "";
+
+      let argsHtml = `<pre class="tool-pre">${escapeHtml(argsStr)}</pre>`;
+      if (argsObj && typeof argsObj.code === "string" && argsObj.code.length > 0) {
+        const lang = escapeHtml(String(argsObj.language || "code"));
+        const codeId = `code-${++codeBlockSeq}`;
+        const stdinVal = argsObj.input ?? argsObj.stdin ?? "";
+        argsHtml =
+          `<div class="code-block" style="margin:0;">` +
+            `<div class="code-header">` +
+              `<span>${lang}</span>` +
+              `<span class="copy">` +
+                `<button type="button" class="copy-button" command="--copy" commandfor="${codeId}" aria-label="Copy tool code">Copy</button>` +
+                `<span class="tip" role="status"></span>` +
+              `</span>` +
+            `</div>` +
+            `<pre tabindex="0"><code id="${codeId}">${escapeHtml(argsObj.code.replace(/\n$/, ""))}</code></pre>` +
+          `</div>` +
+          (stdinVal ? `<div><div class="tool-stdin-label">stdin</div><pre class="tool-pre">${escapeHtml(String(stdinVal))}</pre></div>` : "");
+      }
+
+      return `
+        <div class="tool-card ${cls}" data-tool-card-idx="${i}">
+          <div class="tool-card-head">
+            <div class="tool-card-title">
+              <span class="badge accent">${escapeHtml(ex.server)}</span>
+              <strong>${escapeHtml(ex.tool)}</strong>
+              ${repairedBadge}
+            </div>
+            <span class="badge ${badgeCls}">${escapeHtml(statusText)}</span>
+          </div>
+          <div class="tool-card-body">
+            ${argsHtml}
+            ${ex.resultText !== undefined ? `
+              <details ${ex.status === "error" || ex.tool === "code_compiler" ? "open" : ""}>
+                <summary class="muted" style="cursor:pointer;">Tool output</summary>
+                <pre class="tool-pre" style="margin-top:6px;">${linkifyPlainText(ex.resultText)}</pre>
+              </details>` : ""}
+          </div>
+        </div>`;
+    }
+
     function renderToolExecutionsHtml(executions = []) {
       if (!executions.length) return "";
-      return `<div class="tool-cards">${executions.map((ex, i) => {
-        const cls = ex.status === "done" ? "done" : ex.status === "error" || ex.status === "denied" ? "error" : "pending";
-        const badgeCls = ex.status === "done" ? "ok" : ex.status === "error" || ex.status === "denied" ? "err" : "warn";
-        const statusText = ex.status === "done" ? `Done · ${ex.elapsedMs ?? 0}ms`
-          : ex.status === "running" ? "Running…"
-          : ex.status === "pending" ? "Awaiting approval"
-          : ex.status === "denied" ? "Denied"
-          : "Error";
-        const argsStr = typeof ex.arguments === "string" ? ex.arguments : JSON.stringify(ex.arguments || {}, null, 2);
+      return `<div class="tool-cards">${executions.map((ex, i) => renderSingleToolCardHtml(ex, i)).join("")}</div>`;
+    }
+
+    function renderStreamingToolsHtml(liveTools = []) {
+      if (!liveTools.length) return "";
+      return `<div class="tool-cards">${liveTools.map((tc) => {
+        const name = tc.function?.name || "tool";
+        const argLen = (tc.function?.arguments || "").length;
+        const preview = (tc.function?.arguments || "").slice(-220);
         return `
-          <div class="tool-card ${cls}" data-tool-card-idx="${i}">
+          <div class="tool-card streaming">
             <div class="tool-card-head">
               <div class="tool-card-title">
-                <span class="badge accent">${escapeHtml(ex.server)}</span>
-                <strong>${escapeHtml(ex.tool)}</strong>
+                <span class="badge accent">MCP</span>
+                <strong>${escapeHtml(name)}</strong>
               </div>
-              <span class="badge ${badgeCls}">${escapeHtml(statusText)}</span>
+              <span class="badge accent">Streaming args (${argLen} chars)…</span>
             </div>
-            <div class="tool-card-body">
-              <pre class="tool-pre">${escapeHtml(argsStr)}</pre>
-              ${ex.resultText !== undefined ? `
-                <details ${ex.status === "error" ? "open" : ""}>
-                  <summary class="muted" style="cursor:pointer;">Tool output</summary>
-                  <pre class="tool-pre" style="margin-top:6px;">${linkifyPlainText(ex.resultText)}</pre>
-                </details>` : ""}
-            </div>
+            ${preview ? `<div class="tool-card-body"><pre class="tool-pre">${escapeHtml(preview)}</pre></div>` : ""}
           </div>`;
       }).join("")}</div>`;
     }
 
-    function renderAssistantBubbleContent(msg) {
-      const { reasoning, body } = splitThinking(msg.content || "", msg.reasoning || "");
-      let html = "";
-      if (reasoning) {
-        const label = msg.thinkSeconds ? `Thinking (${msg.thinkSeconds.toFixed(1)}s)` : "Thinking";
-        html += `<details class="thinking-block"><summary>${escapeHtml(label)}</summary><div class="thinking-body">${escapeHtml(reasoning)}</div></details>`;
-      }
-      if (msg.toolExecutions?.length) {
-        html += renderToolExecutionsHtml(msg.toolExecutions);
-      }
+    function renderDiagnosticsHtml(diag) {
+      if (!diag?.rounds?.length) return "";
+      const rounds = diag.rounds;
+      const last = rounds[rounds.length - 1];
+      const stopReason = diag.stopReason || last?.finishReason || "stop";
+      const badgeCls = stopReason === "stop" || stopReason === "done" ? "ok"
+        : stopReason === "length" || stopReason === "max_rounds" || stopReason === "stalled" ? "warn"
+        : "err";
+      const renderStatusCell = (r) => {
+        const raw = r.statusNote || r.proxyError || (r.streamInterrupted ? "interrupted" : "ok");
+        if (raw.length <= 96) return escapeHtml(raw);
+        const shortLabel = raw.slice(0, 88).replace(/\s+\S*$/, "") + "…";
+        return (
+          `<details class="diag-err-details">` +
+            `<summary>${escapeHtml(shortLabel)}</summary>` +
+            `<pre>${escapeHtml(raw)}</pre>` +
+          `</details>`
+        );
+      };
+      const rows = rounds.map((r) => `
+        <tr>
+          <td data-label="Round">#${r.round}</td>
+          <td data-label="finish_reason">${escapeHtml(r.finishReason || "—")}</td>
+          <td data-label="[DONE]">${r.receivedDone ? "yes" : "no"}</td>
+          <td data-label="Tools">${r.toolCallCount}${r.usedTextToolFallback ? " (text)" : ""}${r.recoveredFromFcError ? " (recovered)" : ""}</td>
+          <td data-label="In/Out tok">${r.promptTokens ?? "—"} / ${r.completionTokens ?? "—"}</td>
+          <td data-label="TTFT">${r.ttftSec}s</td>
+          <td class="diag-status-col" data-label="Status">${renderStatusCell(r)}</td>
+        </tr>`).join("");
+      return `
+        <details class="diag-details">
+          <summary>
+            <span>Stream details · ${rounds.length} round${rounds.length === 1 ? "" : "s"}</span>
+            <span class="badge ${badgeCls}">${escapeHtml(stopReason)}</span>
+          </summary>
+          <div class="diag-table-wrap" tabindex="0" role="region" aria-label="Stream round diagnostics">
+            <table class="diag-table">
+              <thead>
+                <tr>
+                  <th>Round</th>
+                  <th>finish_reason</th>
+                  <th>[DONE]</th>
+                  <th>Tools</th>
+                  <th>In/Out tok</th>
+                  <th>TTFT</th>
+                  <th class="diag-status-col">Status</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </details>`;
+    }
+
+    function renderAssistantBubbleContent(msg, msgIndex = -1) {
       const urlIndex = msg.toolExecutions?.length ? extractToolUrlIndex(msg.toolExecutions) : null;
-      html += renderMarkdown(body, urlIndex, msg.repairedUrls || null);
+      let html = "";
+
+      if (Array.isArray(msg.steps) && msg.steps.length > 0) {
+        let openToolCards = [];
+        const flushToolCards = () => {
+          if (!openToolCards.length) return;
+          html += `<div class="tool-cards">${openToolCards.join("")}</div>`;
+          openToolCards = [];
+        };
+
+        for (const step of msg.steps) {
+          if (step.type === "tool") {
+            const ex = msg.toolExecutions?.[step.execIndex];
+            if (ex) openToolCards.push(renderSingleToolCardHtml(ex, step.execIndex));
+            continue;
+          }
+          flushToolCards();
+          if (step.type === "thinking" && step.text) {
+            const label = step.seconds ? `Thinking (${step.seconds.toFixed(1)}s)` : "Thinking";
+            html += `<details class="thinking-block"><summary>${escapeHtml(label)}</summary><div class="thinking-body">${escapeHtml(step.text)}</div></details>`;
+          } else if (step.type === "text" && step.text) {
+            html += renderMarkdown(step.text, urlIndex, step.repairedUrls || msg.repairedUrls || null);
+          } else if (step.type === "note" && step.text) {
+            html += `<div class="step-note ${escapeHtml(step.level || "info")}"><span>${escapeHtml(step.text)}</span></div>`;
+          }
+        }
+        flushToolCards();
+      } else {
+        // Backward-compatible rendering for messages saved before chronological steps existed
+        const { reasoning, body } = splitThinking(msg.content || "", msg.reasoning || "");
+        if (reasoning) {
+          const label = msg.thinkSeconds ? `Thinking (${msg.thinkSeconds.toFixed(1)}s)` : "Thinking";
+          html += `<details class="thinking-block"><summary>${escapeHtml(label)}</summary><div class="thinking-body">${escapeHtml(reasoning)}</div></details>`;
+        }
+        if (msg.toolExecutions?.length) {
+          html += renderToolExecutionsHtml(msg.toolExecutions);
+        }
+        html += renderMarkdown(body, urlIndex, msg.repairedUrls || null);
+      }
+
+      if (msg._streamingTools?.length) {
+        html += renderStreamingToolsHtml(msg._streamingTools);
+      }
+
+      if (msg.stopBanner?.text) {
+        const continueBtnHtml = msgIndex >= 0
+          ? `<button type="button" class="btn sm primary" data-continue-msg="${msgIndex}">Continue</button>`
+          : "";
+        html += `<div class="step-note ${escapeHtml(msg.stopBanner.level || "warn")}"><span>${escapeHtml(msg.stopBanner.text)}</span>${continueBtnHtml}</div>`;
+      }
+
+      if (msg.diagnostics?.rounds?.length) {
+        html += renderDiagnosticsHtml(msg.diagnostics);
+      }
+
       if (!html) html = `<span class="muted">…</span>`;
       return html;
     }
@@ -1982,6 +2726,7 @@
       right.style.cssText = "display:flex;align-items:center;gap:8px;";
 
       const statsSpan = document.createElement("span");
+      statsSpan.className = "msg-stats";
       statsSpan.textContent = msg.stats || "";
 
       const actions = document.createElement("span");
@@ -1995,6 +2740,14 @@
         editBtn.onclick = () => startInlineEdit(wrap, bubble, index);
         actions.append(editBtn);
       } else {
+        const contBtn = document.createElement("button");
+        contBtn.type = "button";
+        contBtn.className = "msg-action-btn";
+        contBtn.textContent = "Continue";
+        contBtn.title = "Continue generation or run the next tool step";
+        contBtn.onclick = () => continueAssistantTurn(index);
+        actions.append(contBtn);
+
         const regenBtn = document.createElement("button");
         regenBtn.type = "button";
         regenBtn.className = "msg-action-btn";
@@ -2036,7 +2789,7 @@
       bubble.className = "msg-bubble";
       bubble.innerHTML = msg.role === "user"
         ? `<p>${linkifyPlainText(msg.content).replace(/\n/g, "<br>")}</p>`
-        : renderAssistantBubbleContent(msg);
+        : renderAssistantBubbleContent(msg, index);
 
       wrap.append(meta, bubble);
       messagesEl.append(wrap);
@@ -2085,7 +2838,393 @@
     // Streaming Chat + Interactive MCP Agentic Tool Loop
     // -----------------------------------------------------------------------
     const TOOL_GROUNDING_RULE =
-      "IMPORTANT: When presenting URLs, domains, file paths, IDs, or exact values from tool outputs, copy them character-for-character verbatim. Never invent, shorten, or alter any URL domain or path.";
+      "IMPORTANT TOOL RULES:\n" +
+      "1. Action-first: emit tool calls (search, fetch_url_content, code_compiler) IMMEDIATELY with ZERO preamble or essay. Never explain algorithms before code_compiler succeeds.\n" +
+      "2. Copy URLs, IDs, and problem requirements from tool outputs verbatim before coding.\n" +
+      "3. For code_compiler, ALWAYS prefer language \"py\" (Python 3) or \"js\" (JavaScript) unless the user asks for another language. Write a short (under 25 lines), comment-free, self-contained script with simple single-word variable names (no underscores) and sample tests. If it fails, read the error line and Hint/Did-you-mean, fix it, and re-run until exit_code is 0.\n" +
+      "4. ONLY AFTER code_compiler succeeds (exit_code 0), reply concisely with the complete working code in a fenced markdown block and the exact verified program output.";
+
+    function truncateForContext(str, maxChars = 1200) {
+      const s = String(str ?? "");
+      if (s.length <= maxChars) return s;
+      const headLen = Math.floor(maxChars * 0.65);
+      const tailLen = Math.max(80, maxChars - headLen - 32);
+      return `${s.slice(0, headLen)}\n...[truncated ${s.length - headLen - tailLen} chars]...\n${s.slice(-tailLen)}`;
+    }
+
+    function collapseRepeatedToolSegments(name) {
+      // Collapse small-model stutters like "Local-Tools__code_code_compiler" -> "Local-Tools__code_compiler"
+      return String(name || "")
+        .replace(/_{3,}/g, "__")
+        .split("__")
+        .map((part) => {
+          const segs = part.split("_");
+          const out = [];
+          for (const seg of segs) {
+            if (out.length === 0 || out[out.length - 1].toLowerCase() !== seg.toLowerCase()) {
+              out.push(seg);
+            }
+          }
+          return out.join("_");
+        })
+        .join("__");
+    }
+
+    function resolveMappedTool(fnName, toolMap) {
+      const clean = String(fnName || "").trim();
+      if (!clean) return { safeName: "", mapped: null };
+      if (toolMap.has(clean)) return { safeName: clean, mapped: toolMap.get(clean) };
+
+      // Case-insensitive match on full safeName
+      const lower = clean.toLowerCase();
+      for (const [k, v] of toolMap.entries()) {
+        if (k.toLowerCase() === lower) return { safeName: k, mapped: v };
+      }
+
+      // Collapse stuttered segments (e.g. "Local-Tools__code_code_compiler" -> "Local-Tools__code_compiler")
+      const deduped = collapseRepeatedToolSegments(clean);
+      if (deduped !== clean) {
+        if (toolMap.has(deduped)) return { safeName: deduped, mapped: toolMap.get(deduped) };
+        const dLower = deduped.toLowerCase();
+        for (const [k, v] of toolMap.entries()) {
+          if (k.toLowerCase() === dLower) return { safeName: k, mapped: v };
+        }
+      }
+
+      // Unambiguous fallback match on bare MCP tool name (e.g. "code_compiler" or "code_code_compiler")
+      const bareCandidate = deduped.includes("__") ? deduped.split("__").pop() : deduped;
+      const bareLower = bareCandidate.toLowerCase();
+      const bareMatches = [];
+      for (const [k, v] of toolMap.entries()) {
+        if (v.tool === clean || v.tool.toLowerCase() === lower || v.tool.toLowerCase() === bareLower) {
+          bareMatches.push({ safeName: k, mapped: v });
+        }
+      }
+      if (bareMatches.length === 1) return bareMatches[0];
+      return { safeName: clean, mapped: null };
+    }
+
+    function repairJsonString(raw) {
+      let s = String(raw || "").trim();
+      // Strip accidental markdown fences
+      const fence = s.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
+      if (fence) s = fence[1].trim();
+
+      // Convert Gemma 4 <|"|> string delimiters if leaked into JSON
+      if (s.includes('<|"|>')) {
+        s = s.replace(/<\|"\|>([\s\S]*?)<\|"\|>/g, (_, inner) => JSON.stringify(inner));
+      }
+
+      // Escape literal control characters (newlines/tabs) that appear inside JSON strings
+      let out = "";
+      let inString = false;
+      let escaped = false;
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if (inString) {
+          if (escaped) {
+            out += ch;
+            escaped = false;
+          } else if (ch === "\\") {
+            out += ch;
+            escaped = true;
+          } else if (ch === '"') {
+            out += ch;
+            inString = false;
+          } else if (ch === "\n") {
+            out += "\\n";
+          } else if (ch === "\r") {
+            out += "\\r";
+          } else if (ch === "\t") {
+            out += "\\t";
+          } else if (ch.charCodeAt(0) < 0x20) {
+            out += `\\u${ch.charCodeAt(0).toString(16).padStart(4, "0")}`;
+          } else {
+            out += ch;
+          }
+        } else {
+          if (ch === '"') inString = true;
+          out += ch;
+        }
+      }
+
+      // Remove trailing commas before } or ] outside strings
+      let finalStr = "";
+      inString = false;
+      escaped = false;
+      for (let i = 0; i < out.length; i++) {
+        const ch = out[i];
+        if (inString) {
+          finalStr += ch;
+          if (escaped) escaped = false;
+          else if (ch === "\\") escaped = true;
+          else if (ch === '"') inString = false;
+        } else {
+          if (ch === '"') {
+            inString = true;
+            finalStr += ch;
+          } else if (ch === ",") {
+            let j = i + 1;
+            while (j < out.length && /\s/.test(out[j])) j++;
+            if (j < out.length && (out[j] === "}" || out[j] === "]")) {
+              continue; // skip trailing comma
+            }
+            finalStr += ch;
+          } else {
+            finalStr += ch;
+          }
+        }
+      }
+      return finalStr;
+    }
+
+    function tryParseToolArguments(rawArgs) {
+      if (rawArgs && typeof rawArgs === "object" && !Array.isArray(rawArgs)) {
+        return { ok: true, args: rawArgs, repaired: false };
+      }
+      const str = typeof rawArgs === "string" ? rawArgs.trim() : "";
+      if (!str) return { ok: true, args: {}, repaired: false };
+
+      try {
+        const parsed = JSON.parse(str);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          return { ok: true, args: parsed, repaired: false };
+        }
+        return { ok: false, raw: str, error: "Tool arguments must be a JSON object" };
+      } catch (firstErr) {
+        try {
+          const repaired = repairJsonString(str);
+          const parsed = JSON.parse(repaired);
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+            return { ok: true, args: parsed, repaired: true };
+          }
+          return { ok: false, raw: str, error: "Repaired JSON is not an object" };
+        } catch {
+          return { ok: false, raw: str, error: firstErr.message };
+        }
+      }
+    }
+
+    function parseGemmaFcObjectTolerant(rawObj) {
+      // Tolerantly parse Gemma 4 FC object: {code:<|"|>...<|"|>,language:<|"|>python<|"|>}
+      // Even when the model drops a closing <|"|> right before ",nextKey:"!
+      const s = String(rawObj || "").trim();
+      if (!s.startsWith("{") || !s.endsWith("}")) return { ok: false };
+      const inner = s.slice(1, -1).trim();
+      if (!inner) return { ok: true, args: {} };
+
+      // Fast path: standard Gemma <|"|> quoting
+      let normalized = s.replace(/<\|"\|>([\s\S]*?)<\|"\|>/g, (_, v) => JSON.stringify(v));
+      normalized = normalized.replace(/([{,]\s*)([a-zA-Z_][a-zA-Z0-9_]*)(\s*:)/g, '$1"$2"$3');
+      const fast = tryParseToolArguments(normalized);
+      if (fast.ok) return fast;
+
+      // Tolerant key:value scanner handling dropped closing <|"|> delimiters
+      const args = {};
+      const keyRe = /(?:^|,)\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*:/g;
+      const matches = [];
+      let m;
+      while ((m = keyRe.exec(inner)) !== null) {
+        matches.push({ key: m[1], matchStart: m.index, valStart: m.index + m[0].length });
+      }
+      if (matches.length === 0) return { ok: false };
+
+      for (let i = 0; i < matches.length; i++) {
+        const cur = matches[i];
+        const nextStart = i + 1 < matches.length ? matches[i + 1].matchStart : inner.length;
+        let rawVal = inner.slice(cur.valStart, nextStart).trim();
+        if (rawVal.startsWith('<|"|>')) {
+          rawVal = rawVal.slice(5);
+          if (rawVal.endsWith('<|"|>')) rawVal = rawVal.slice(0, -5);
+          args[cur.key] = rawVal;
+        } else if (rawVal.startsWith('"') && rawVal.endsWith('"') && rawVal.length >= 2) {
+          try { args[cur.key] = JSON.parse(rawVal); } catch { args[cur.key] = rawVal.slice(1, -1); }
+        } else if (rawVal === "true" || rawVal === "false") {
+          args[cur.key] = rawVal === "true";
+        } else if (/^-?\d+(?:\.\d+)?$/.test(rawVal)) {
+          args[cur.key] = Number(rawVal);
+        } else {
+          args[cur.key] = rawVal.replace(/<\|"\|>/g, "");
+        }
+      }
+      return Object.keys(args).length > 0 ? { ok: true, args, repaired: true } : { ok: false };
+    }
+
+    function isRecoverableToolParseError(errMsg) {
+      if (!errMsg) return false;
+      return /Failed to parse (?:tool calls|FC tool calls)|Status Code:\s*3.*(?:parse|tool\s*call)/i.test(String(errMsg));
+    }
+
+    function isSalvagedCallRunnable(mapped, args) {
+      if (!mapped || !args || typeof args !== "object") return false;
+      // Reject if parser error internals leaked into any key or string value
+      const keys = Object.keys(args);
+      if (keys.some((k) => /^(?:offending_token|start_token|states_stack|token_index|offending_state|read_only|base|channel)$/.test(k))) {
+        return false;
+      }
+      for (const v of Object.values(args)) {
+        if (typeof v === "string" && /ParseCancelledError|Failed to parse FC tool calls|NoViableAltError|BaseRecognitionError|<\|?tool_call\|?>/i.test(v)) {
+          return false;
+        }
+      }
+      if (mapped.tool === "code_compiler") {
+        const code = String(args.code || "").trim();
+        const lang = String(args.language || "").toLowerCase().trim();
+        if (!code || !/^[a-z0-9_+-]{1,16}$/.test(lang)) return false;
+        // Reject Python code that was collapsed onto a single line by FC parse corruption
+        if ((lang === "py" || lang === "python" || lang === "python3") && !code.includes("\n")) {
+          if (/\b(?:def|class|for|while|if|try|import)\b.*\b(?:def|for|while|if|return|print)\b/.test(code)) {
+            return false;
+          }
+        }
+      }
+      return true;
+    }
+
+    function extractTextToolCalls(text, toolMap) {
+      if (!text || !toolMap || toolMap.size === 0) return { toolCalls: [], cleanedText: text || "" };
+      const extracted = [];
+      let cleaned = text;
+      let seq = 0;
+
+      // Pattern 1: <tool_call>{ "name": "...", "arguments": {...} }</tool_call>
+      cleaned = cleaned.replace(/<tool_call>\s*([\s\S]*?)\s*<\/tool_call>/gi, (full, inner) => {
+        const parsed = tryParseToolArguments(inner);
+        if (parsed.ok && typeof parsed.args.name === "string") {
+          const { safeName, mapped } = resolveMappedTool(parsed.args.name, toolMap);
+          if (mapped) {
+            const argVal = parsed.args.arguments ?? parsed.args.parameters ?? {};
+            extracted.push({
+              id: `call_txt_${Date.now()}_${seq++}`,
+              type: "function",
+              function: {
+                name: safeName,
+                arguments: typeof argVal === "string" ? argVal : JSON.stringify(argVal)
+              }
+            });
+            return "";
+          }
+        }
+        return full;
+      });
+
+      // Pattern 2: Gemma 4 <|tool_call>call:tool_name{...}<tool_call|> (and <|tool_call|>)
+      cleaned = cleaned.replace(/<\|tool_call>\s*call:([a-zA-Z0-9_.-]+)\s*(\{[\s\S]*?\})\s*<\|?tool_call\|>/gi, (full, name, rawObj) => {
+        const { safeName, mapped } = resolveMappedTool(name, toolMap);
+        if (!mapped) return full;
+        const parsed = parseGemmaFcObjectTolerant(rawObj);
+        if (parsed.ok && isSalvagedCallRunnable(mapped, parsed.args)) {
+          extracted.push({
+            id: `call_gemma_${Date.now()}_${seq++}`,
+            type: "function",
+            function: {
+              name: safeName,
+              arguments: JSON.stringify(parsed.args)
+            }
+          });
+          return "";
+        }
+        return full;
+      });
+
+      return { toolCalls: extracted, cleanedText: cleaned.trim() };
+    }
+
+    function salvageToolCallsFromFcError(errMsg, toolMap) {
+      if (!errMsg || !toolMap || toolMap.size === 0) return [];
+      // Isolate ONLY the model response portion BEFORE "error: Failed to parse..." so Rust/ANTLR debug structs never leak in
+      const fullIdx = errMsg.indexOf("full response:");
+      let slice = fullIdx >= 0 ? errMsg.slice(fullIdx + "full response:".length) : errMsg;
+      const errTrailIdx = slice.search(/\berror:\s*Failed to parse\b/i);
+      if (errTrailIdx >= 0) slice = slice.slice(0, errTrailIdx);
+
+      const direct = extractTextToolCalls(slice, toolMap);
+      if (direct.toolCalls.length > 0) return direct.toolCalls;
+
+      // Fallback: bare call:ToolName{...} bounded before any closing <tool_call|> tag
+      const closeTagIdx = slice.search(/<\|?tool_call\|>/i);
+      const bounded = closeTagIdx >= 0 ? slice.slice(0, closeTagIdx) : slice;
+      const m = bounded.match(/call:([a-zA-Z0-9_.-]+)\s*(\{[\s\S]*\})/);
+      if (!m) return [];
+      const { safeName, mapped } = resolveMappedTool(m[1], toolMap);
+      if (!mapped) return [];
+      const parsed = parseGemmaFcObjectTolerant(m[2]);
+      if (parsed.ok && isSalvagedCallRunnable(mapped, parsed.args)) {
+        return [{
+          id: `call_salvaged_${Date.now()}`,
+          type: "function",
+          function: {
+            name: safeName,
+            arguments: JSON.stringify(parsed.args)
+          }
+        }];
+      }
+      return [];
+    }
+
+    function looksLikeUnfulfilledToolPromise(text, toolExecutions = []) {
+      const s = (text || "").trim();
+      if (!s) return true;
+      const hasCodeBlock = /```[\s\S]*?```/.test(s);
+      if (hasCodeBlock) {
+        // Even with a code block, if the latest code_compiler execution failed and the model claims it verified/ran it, nudge to actually re-run!
+        const lastCodeExec = [...toolExecutions].reverse().find((ex) => ex?.tool === "code_compiler");
+        if (lastCodeExec && lastCodeExec.status === "error" && /\b(re-?invoked|ran the code|tested|verified|output is|result is)\b/i.test(s)) {
+          return true;
+        }
+        return false;
+      }
+      if (s.length > 900) return false;
+      // Dangling colon introducing code or output that was never emitted (e.g. "Here is the final code and the result:")
+      if (/:$/.test(s) && /\b(code|solution|result|output|execution|implementation|script|program|fix)\b/i.test(s)) {
+        return true;
+      }
+      return /\b(will run|will test|will execute|will use the|running the tests|run the tests again|try again|re-?invok(?:e|ed|ing) the tool|invok(?:e|ed|ing) the tool|corrected the (?:code|variable|typo|error|bug)|fixed the (?:code|variable|typo|error|bug)|here is the (?:corrected|final|updated)|let me (?:run|test|fix|execute|try|check))\b/i.test(s);
+    }
+
+    function compactOlderFailedToolRounds(apiMessages) {
+      // Keep the most recent failed code_compiler round verbatim, but shrink older failed drafts
+      // so small on-device models (e.g. 4B) don't get confused by 3-4 conflicting buggy versions.
+      const codeFailAssistantIndices = [];
+      for (let i = 0; i < apiMessages.length - 1; i++) {
+        const m = apiMessages[i];
+        const next = apiMessages[i + 1];
+        if (
+          m.role === "assistant" &&
+          Array.isArray(m.tool_calls) &&
+          m.tool_calls.length === 1 &&
+          /code_compiler/i.test(m.tool_calls[0]?.function?.name || "") &&
+          next.role === "tool" &&
+          /Traceback|Error:|IndentationError|SyntaxError|NameError|UnboundLocalError|VariableGet|main\.c:|identifier expected|undefined|cannot find|timed out|exit_code/i.test(next.content || "")
+        ) {
+          codeFailAssistantIndices.push(i);
+        }
+      }
+      if (codeFailAssistantIndices.length <= 1) return;
+      // Compact all failed code_compiler attempts except the very latest one
+      for (let k = 0; k < codeFailAssistantIndices.length - 1; k++) {
+        const idx = codeFailAssistantIndices[k];
+        const asst = apiMessages[idx];
+        const toolMsg = apiMessages[idx + 1];
+        if (asst.tool_calls?.[0]?.function?.arguments && asst.tool_calls[0].function.arguments.length > 220) {
+          let origLang = "py";
+          try {
+            const parsed = JSON.parse(asst.tool_calls[0].function.arguments);
+            if (parsed && typeof parsed.language === "string" && parsed.language.trim()) {
+              origLang = parsed.language.trim();
+            }
+          } catch {}
+          asst.tool_calls[0].function.arguments = JSON.stringify({
+            language: origLang,
+            code: "/* earlier failed attempt omitted */"
+          });
+        }
+        if (toolMsg.content && toolMsg.content.length > 260) {
+          const lines = toolMsg.content.trim().split("\n");
+          toolMsg.content = lines.slice(-2).join("\n").slice(0, 260);
+        }
+      }
+    }
 
     function buildOpenAiMessages(chatMessages, hasTools = false) {
       const out = [];
@@ -2096,12 +3235,120 @@
       if (sysParts.length) {
         out.push({ role: "system", content: sysParts.join("\n\n") });
       }
+
+      const toSafeFnName = (ex) =>
+        ex.fnName || `${ex.server || "mcp"}__${ex.tool || "tool"}`.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 64);
+
+      const compactArgsString = (args) => {
+        if (typeof args === "string") return truncateForContext(args, 1200);
+        try {
+          const json = JSON.stringify(args || {});
+          if (json.length <= 1200) return json;
+          // Preserve valid JSON structure by truncating large string values inside the object
+          const trimmed = {};
+          for (const [k, v] of Object.entries(args || {})) {
+            trimmed[k] = typeof v === "string" ? truncateForContext(v, 900) : v;
+          }
+          return JSON.stringify(trimmed);
+        } catch {
+          return "{}";
+        }
+      };
+
       for (const m of chatMessages) {
         if (m.role === "user") {
           out.push({ role: "user", content: m.content });
-        } else if (m.role === "assistant") {
+          continue;
+        }
+        if (m.role !== "assistant") continue;
+
+        const execs = Array.isArray(m.toolExecutions) ? m.toolExecutions : [];
+        if (execs.length === 0) {
           const { body } = splitThinking(m.content || "", m.reasoning || "");
           out.push({ role: "assistant", content: body || m.content || "" });
+          continue;
+        }
+
+        if (!hasTools) {
+          // Tools are currently disabled; inline a concise summary so we don't emit orphan tool roles
+          const { body } = splitThinking(m.content || "", m.reasoning || "");
+          const summaryLines = execs.map((ex) => {
+            const st = ex.status === "error" ? "ERROR" : ex.status || "done";
+            return `[Tool ${ex.tool} (${st}): ${truncateForContext(ex.resultText || "", 400)}]`;
+          });
+          out.push({
+            role: "assistant",
+            content: [...summaryLines, body || m.content || ""].filter(Boolean).join("\n\n")
+          });
+          continue;
+        }
+
+        // Preserve chronological tool_calls + tool results across turns so follow-ups retain exact errors/code
+        if (Array.isArray(m.steps) && m.steps.length > 0) {
+          let pendingText = [];
+          let pendingTools = [];
+
+          const flushTools = () => {
+            if (!pendingTools.length) return;
+            const callObjs = pendingTools.map((ex, idx) => ({
+              id: ex.id || `call_hist_${idx}`,
+              type: "function",
+              function: {
+                name: toSafeFnName(ex),
+                arguments: compactArgsString(ex.arguments)
+              }
+            }));
+            out.push({
+              role: "assistant",
+              content: pendingText.join("\n\n"),
+              tool_calls: callObjs
+            });
+            pendingTools.forEach((ex, idx) => {
+              out.push({
+                role: "tool",
+                tool_call_id: callObjs[idx].id,
+                name: callObjs[idx].function.name,
+                content: truncateForContext(ex.resultText ?? "", 900)
+              });
+            });
+            pendingText = [];
+            pendingTools = [];
+          };
+
+          for (const step of m.steps) {
+            if (step.type === "text" && step.text?.trim()) {
+              if (pendingTools.length) flushTools();
+              pendingText.push(step.text.trim());
+            } else if (step.type === "tool") {
+              const ex = execs[step.execIndex];
+              if (ex) pendingTools.push(ex);
+            }
+          }
+          flushTools();
+          if (pendingText.length) {
+            out.push({ role: "assistant", content: pendingText.join("\n\n") });
+          }
+        } else {
+          // Legacy saved message without steps array
+          const callObjs = execs.map((ex, idx) => ({
+            id: ex.id || `call_hist_${idx}`,
+            type: "function",
+            function: {
+              name: toSafeFnName(ex),
+              arguments: compactArgsString(ex.arguments)
+            }
+          }));
+          out.push({ role: "assistant", content: "", tool_calls: callObjs });
+          execs.forEach((ex, idx) => {
+            out.push({
+              role: "tool",
+              tool_call_id: callObjs[idx].id,
+              name: callObjs[idx].function.name,
+              content: truncateForContext(ex.resultText ?? "", 900)
+            });
+          });
+          const { body } = splitThinking(m.content || "", m.reasoning || "");
+          if (body) out.push({ role: "assistant", content: body });
         }
       }
       return out;
@@ -2124,13 +3371,28 @@
       });
     }
 
-    async function streamSingleCompletion(profile, apiMessages, tools, signal, onUpdate, tempOverride = null) {
+    function abortableSleep(ms, signal) {
+      return new Promise((resolve, reject) => {
+        if (signal?.aborted) return reject(new DOMException("Aborted", "AbortError"));
+        const onAbort = () => {
+          clearTimeout(timer);
+          reject(new DOMException("Aborted", "AbortError"));
+        };
+        const timer = setTimeout(() => {
+          signal?.removeEventListener("abort", onAbort);
+          resolve();
+        }, ms);
+        signal?.addEventListener("abort", onAbort, { once: true });
+      });
+    }
+
+    async function streamSingleCompletion(profile, apiMessages, tools, signal, onUpdate, tempOverride = null, onStatus = null, maxTokensOverride = null) {
       const payload = {
         model: profile.model,
         messages: apiMessages,
         temperature: tempOverride !== null ? tempOverride : params.temperature,
         top_p: params.topP,
-        max_tokens: params.maxTokens,
+        max_tokens: maxTokensOverride !== null ? maxTokensOverride : params.maxTokens,
         stream: true,
         stream_options: { include_usage: true }
       };
@@ -2146,15 +3408,24 @@
         payload.tool_choice = "auto";
       }
 
-      const res = await fetch("/api/proxy/v1/chat/completions", {
-        method: "POST",
-        headers: proxyHeaders(profile, { "Content-Type": "application/json" }),
-        signal,
-        body: JSON.stringify(payload)
-      });
-
-      if (!res.ok) {
+      const retryDelaysMs = [1500, 3000, 5000];
+      let res = null;
+      for (let attempt = 0; attempt <= retryDelaysMs.length; attempt++) {
+        res = await fetch("/api/proxy/v1/chat/completions", {
+          method: "POST",
+          headers: proxyHeaders(profile, { "Content-Type": "application/json" }),
+          signal,
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) break;
         const errBody = await res.text();
+        const isTransient = res.status === 503 || (res.status === 502 && /closed connection|connection reset|incomplete/i.test(errBody));
+        if (isTransient && attempt < retryDelaysMs.length) {
+          const waitMs = retryDelaysMs[attempt];
+          onStatus?.(`Server busy (HTTP ${res.status}) — retrying in ${(waitMs / 1000).toFixed(1)}s… (${attempt + 1}/${retryDelaysMs.length})`);
+          await abortableSleep(waitMs, signal);
+          continue;
+        }
         throw new Error(`HTTP ${res.status}: ${errBody.slice(0, 400)}`);
       }
 
@@ -2162,16 +3433,33 @@
       // Handle non-streaming fallback if a server ignores stream:true
       if (ct.includes("application/json")) {
         const data = await res.json();
-        const choice = data.choices?.[0]?.message || {};
+        const choiceObj = data.choices?.[0] || {};
+        const choice = choiceObj.message || {};
+        const toolCalls = (choice.tool_calls || []).map((tc, idx) => ({
+          id: tc.id || `call_${Date.now()}_${idx}`,
+          type: "function",
+          function: {
+            name: tc.function?.name || "",
+            arguments: typeof tc.function?.arguments === "string"
+              ? tc.function.arguments
+              : JSON.stringify(tc.function?.arguments || {})
+          }
+        }));
         return {
           content: choice.content || "",
           reasoning: choice.reasoning_content || choice.reasoning || "",
-          toolCalls: choice.tool_calls || [],
+          toolCalls,
           usage: data.usage || null,
           timings: data.timings || null,
           chunks: 1,
+          toolCallChunks: toolCalls.length,
           ttftSec: 0,
-          decodeSec: 0.01
+          decodeSec: 0.01,
+          finishReason: choiceObj.finish_reason || "stop",
+          receivedDone: true,
+          proxyError: data.error ? (typeof data.error === "string" ? data.error : data.error.message || JSON.stringify(data.error)) : null,
+          streamInterrupted: false,
+          rawEventCount: 1
         };
       }
 
@@ -2183,73 +3471,182 @@
       let usage = null;
       let timings = null;
       let chunks = 0;
-      const toolCallsByIndex = new Map();
+      let toolCallChunks = 0;
+      let finishReason = null;
+      let receivedDone = false;
+      let proxyError = null;
+      let currentEvent = "";
+      let rawEventCount = 0;
+      const toolCallsByKey = new Map();
       const t0 = performance.now();
       let firstTokenAt = null;
+
+      function mergeToolCalls(tcList) {
+        let changed = false;
+        for (const tc of tcList) {
+          if (!tc || typeof tc !== "object") continue;
+          let key;
+          if (tc.index !== undefined && tc.index !== null) {
+            key = Number(tc.index);
+          } else if (tc.id) {
+            const existing = [...toolCallsByKey.entries()].find(([, v]) => v.id === tc.id);
+            key = existing ? existing[0] : toolCallsByKey.size;
+          } else {
+            key = toolCallsByKey.size;
+          }
+
+          if (!toolCallsByKey.has(key)) {
+            toolCallsByKey.set(key, {
+              id: tc.id || `call_${Date.now()}_${key}`,
+              type: "function",
+              function: { name: "", arguments: "" }
+            });
+          }
+          const entry = toolCallsByKey.get(key);
+          if (tc.id) entry.id = tc.id;
+          if (tc.function?.name) {
+            // Avoid duplicating name if server repeats the full function name on every chunk
+            if (!entry.function.name) entry.function.name = tc.function.name;
+            else if (entry.function.name !== tc.function.name && !tc.function.name.startsWith(entry.function.name)) {
+              entry.function.name += tc.function.name;
+            } else if (tc.function.name.length > entry.function.name.length) {
+              entry.function.name = tc.function.name;
+            }
+            changed = true;
+          }
+          if (tc.function?.arguments !== undefined && tc.function?.arguments !== null) {
+            if (typeof tc.function.arguments === "string") {
+              if (tc.function.arguments.length > 0) {
+                entry.function.arguments += tc.function.arguments;
+                changed = true;
+              }
+            } else if (typeof tc.function.arguments === "object") {
+              entry.function.arguments = JSON.stringify(tc.function.arguments);
+              changed = true;
+            }
+          }
+        }
+        return changed;
+      }
+
+      function processSseLine(rawLine) {
+        const line = rawLine.trim();
+        if (!line) {
+          currentEvent = "";
+          return;
+        }
+        if (line.startsWith("event:")) {
+          currentEvent = line.slice(6).trim().toLowerCase();
+          return;
+        }
+        if (!line.startsWith("data:")) return;
+        const body = line.slice(5).trim();
+        if (!body) return;
+        if (body === "[DONE]") {
+          receivedDone = true;
+          return;
+        }
+        let evt;
+        try { evt = JSON.parse(body); } catch { return; }
+        rawEventCount++;
+
+        if (currentEvent === "proxy_error" || evt.error) {
+          const errVal = evt.error;
+          proxyError = typeof errVal === "string"
+            ? errVal
+            : (errVal?.message || JSON.stringify(errVal));
+          return;
+        }
+
+        if (evt.usage) usage = evt.usage;
+        if (evt.timings) timings = evt.timings;
+
+        const choice = evt.choices?.[0];
+        if (!choice) return;
+        if (choice.finish_reason) finishReason = choice.finish_reason;
+
+        const delta = choice.delta || choice.message;
+        if (!delta) return;
+
+        let updated = false;
+        const rPiece = delta.reasoning_content || delta.reasoning || "";
+        const cPiece = delta.content || "";
+        if (rPiece || cPiece) {
+          if (!firstTokenAt) firstTokenAt = performance.now();
+          chunks++;
+          reasoning += rPiece;
+          content += cPiece;
+          updated = true;
+        }
+
+        if (Array.isArray(delta.tool_calls) && delta.tool_calls.length > 0) {
+          if (!firstTokenAt) firstTokenAt = performance.now();
+          chunks++;
+          toolCallChunks++;
+          if (mergeToolCalls(delta.tool_calls)) updated = true;
+        }
+
+        if (updated) {
+          const liveTools = [...toolCallsByKey.entries()].sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+          onUpdate(content, reasoning, liveTools);
+        }
+      }
 
       while (true) {
         const { value, done } = await reader.read();
         if (done) break;
         buffer += decoder.decode(value, { stream: true });
-        const lines = buffer.split("\n");
+        const lines = buffer.split(/\r?\n/);
         buffer = lines.pop() || "";
-
         for (const raw of lines) {
-          const line = raw.trim();
-          if (!line.startsWith("data:")) continue;
-          const body = line.slice(5).trim();
-          if (!body || body === "[DONE]") continue;
-          let evt;
-          try { evt = JSON.parse(body); } catch { continue; }
+          processSseLine(raw);
+        }
+      }
 
-          if (evt.usage) usage = evt.usage;
-          if (evt.timings) timings = evt.timings;
-          const delta = evt.choices?.[0]?.delta;
-          if (!delta) continue;
-
-          const rPiece = delta.reasoning_content || delta.reasoning || "";
-          const cPiece = delta.content || "";
-          if (rPiece || cPiece) {
-            if (!firstTokenAt) firstTokenAt = performance.now();
-            chunks++;
-            reasoning += rPiece;
-            content += cPiece;
-            onUpdate(content, reasoning);
-          }
-
-          if (Array.isArray(delta.tool_calls)) {
-            for (const tc of delta.tool_calls) {
-              const idx = tc.index ?? 0;
-              if (!toolCallsByIndex.has(idx)) {
-                toolCallsByIndex.set(idx, {
-                  id: tc.id || `call_${Date.now()}_${idx}`,
-                  type: "function",
-                  function: { name: "", arguments: "" }
-                });
-              }
-              const entry = toolCallsByIndex.get(idx);
-              if (tc.id) entry.id = tc.id;
-              if (tc.function?.name) entry.function.name += tc.function.name;
-              if (tc.function?.arguments) entry.function.arguments += tc.function.arguments;
-            }
-          }
+      // Flush any trailing UTF-8 bytes and final SSE line that lacked a trailing newline
+      buffer += decoder.decode();
+      if (buffer.trim()) {
+        for (const raw of buffer.split(/\r?\n/)) {
+          processSseLine(raw);
         }
       }
 
       const t1 = performance.now();
+      const toolCalls = [...toolCallsByKey.entries()].sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+      const hadAnyOutput = content.length > 0 || reasoning.length > 0 || toolCalls.length > 0 || rawEventCount > 0;
+      const streamInterrupted = Boolean(proxyError) || (!receivedDone && !finishReason && hadAnyOutput);
+
       return {
         content,
         reasoning,
-        toolCalls: [...toolCallsByIndex.entries()].sort((a, b) => a[0] - b[0]).map((x) => x[1]),
+        toolCalls,
         usage,
         timings,
         chunks,
+        toolCallChunks,
         ttftSec: ((firstTokenAt || t1) - t0) / 1000,
-        decodeSec: Math.max((t1 - (firstTokenAt || t1)) / 1000, 0.001)
+        decodeSec: Math.max((t1 - (firstTokenAt || t1)) / 1000, 0.001),
+        finishReason,
+        receivedDone,
+        proxyError,
+        streamInterrupted,
+        rawEventCount
       };
     }
 
-    async function runAssistantTurn(chat) {
+    function syncAssistantTextFromSteps(assistantMsg) {
+      if (!Array.isArray(assistantMsg.steps)) return;
+      const textParts = [];
+      const thinkParts = [];
+      for (const s of assistantMsg.steps) {
+        if (s.type === "text" && s.text) textParts.push(s.text);
+        else if (s.type === "thinking" && s.text) thinkParts.push(s.text);
+      }
+      assistantMsg.content = textParts.join("\n\n");
+      assistantMsg.reasoning = thinkParts.join("\n\n");
+    }
+
+    async function runAssistantTurn(chat, continueOptions = null) {
       const profile = getActiveProfile();
       if (!isUrlConfigured(profile?.baseUrl)) {
         $("endpoints-dialog").showModal();
@@ -2263,20 +3660,63 @@
         }
       }
 
-      const assistantMsg = {
-        role: "assistant",
-        model: profile.model,
-        content: "",
-        reasoning: "",
-        toolExecutions: [],
-        stats: "Generating…"
-      };
-      chat.messages.push(assistantMsg);
-      const { statsSpan, bubble } = appendMessageDom(assistantMsg, chat.messages.length - 1);
+      const isContinuation = Boolean(continueOptions?.msg);
+      let assistantMsg;
+      let msgIndex;
+      let statsSpan;
+      let bubble;
+
+      if (isContinuation) {
+        assistantMsg = continueOptions.msg;
+        msgIndex = continueOptions.msgIndex;
+        statsSpan = continueOptions.statsSpan;
+        bubble = continueOptions.bubble;
+        if (!Array.isArray(assistantMsg.steps)) {
+          assistantMsg.steps = [];
+          const { reasoning, body } = splitThinking(assistantMsg.content || "", assistantMsg.reasoning || "");
+          if (reasoning) assistantMsg.steps.push({ type: "thinking", text: reasoning, seconds: assistantMsg.thinkSeconds || 0 });
+          for (let i = 0; i < (assistantMsg.toolExecutions || []).length; i++) {
+            assistantMsg.steps.push({ type: "tool", execIndex: i });
+          }
+          if (body) assistantMsg.steps.push({ type: "text", text: body });
+        }
+        if (!assistantMsg.diagnostics) assistantMsg.diagnostics = { rounds: [], stopReason: null, lastError: null };
+        assistantMsg.stopBanner = null;
+        assistantMsg.stats = "Continuing…";
+        statsSpan.textContent = assistantMsg.stats;
+        bubble.innerHTML = renderAssistantBubbleContent(assistantMsg, msgIndex);
+      } else {
+        assistantMsg = {
+          role: "assistant",
+          model: profile.model,
+          content: "",
+          reasoning: "",
+          toolExecutions: [],
+          steps: [],
+          diagnostics: { rounds: [], stopReason: null, lastError: null },
+          stopBanner: null,
+          stats: "Generating…"
+        };
+        chat.messages.push(assistantMsg);
+        msgIndex = chat.messages.length - 1;
+        const dom = appendMessageDom(assistantMsg, msgIndex);
+        statsSpan = dom.statsSpan;
+        bubble = dom.bubble;
+      }
       messagesEl.scrollTop = messagesEl.scrollHeight;
 
       const { tools, toolMap } = getEnabledOpenAiTools();
-      const apiMessages = buildOpenAiMessages(chat.messages.slice(0, -1), tools.length > 0);
+      const apiMessages = isContinuation
+        ? buildOpenAiMessages(chat.messages.slice(0, msgIndex + 1), tools.length > 0)
+        : buildOpenAiMessages(chat.messages.slice(0, -1), tools.length > 0);
+
+      if (isContinuation && continueOptions.promptText) {
+        const lastApiMsg = apiMessages[apiMessages.length - 1];
+        // Only add a user continuation prompt if the conversation isn't already waiting on a tool response
+        if (!lastApiMsg || lastApiMsg.role !== "tool") {
+          apiMessages.push({ role: "user", content: continueOptions.promptText });
+        }
+      }
 
       currentAbort = new AbortController();
       sendBtn.hidden = true;
@@ -2286,87 +3726,375 @@
       let totalDecodeSec = 0;
       let firstTtft = null;
       let lastTimings = null;
+      let prevRoundHadError = false;
+      let consecutiveErrors = 0;
+      let autoNudgesUsed = 0;
+      let fcRecoveriesUsed = 0;
+      let timeoutRecoveriesUsed = 0;
+      let lastRoundResult = null;
+      let executedToolOnLastRound = false;
+      const failedCodeLangCounts = {};
 
       try {
         for (let round = 0; round < params.maxMcpRounds; round++) {
-          const baseContent = assistantMsg.content;
-          const baseReasoning = assistantMsg.reasoning;
+          compactOlderFailedToolRounds(apiMessages);
+
           const thinkStart = performance.now();
-          // Lower temperature on tool follow-up turns so small/quantized models copy URLs & values verbatim
-          const roundTemp = round > 0 ? Math.min(params.temperature, 0.2) : null;
+          // Keep tool-follow-up rounds focused so small on-device models don't drift variable names:
+          // low temp after clean tool outputs or first error, slightly warmer if stuck on repeated errors.
+          let roundTemp = null;
+          if (round > 0) {
+            if (!prevRoundHadError) {
+              roundTemp = Math.min(params.temperature, 0.30);
+            } else if (consecutiveErrors <= 1) {
+              roundTemp = Math.min(params.temperature, 0.25);
+            } else {
+              roundTemp = Math.min(params.temperature, 0.45);
+            }
+          }
+
+          let liveThinkStep = null;
+          let liveTextStep = null;
+          executedToolOnLastRound = false;
+
+          const updateLiveSteps = (streamContent, streamReasoning, liveTools = []) => {
+            const { reasoning: parsedThink, body: parsedBody } = splitThinking(streamContent || "", streamReasoning || "");
+            if (parsedThink) {
+              if (!liveThinkStep) {
+                liveThinkStep = { type: "thinking", text: parsedThink, seconds: 0 };
+                assistantMsg.steps.push(liveThinkStep);
+              } else {
+                liveThinkStep.text = parsedThink;
+              }
+              liveThinkStep.seconds = (performance.now() - thinkStart) / 1000;
+              assistantMsg.thinkSeconds = liveThinkStep.seconds;
+            }
+            if (parsedBody) {
+              if (!liveTextStep) {
+                liveTextStep = { type: "text", text: parsedBody };
+                assistantMsg.steps.push(liveTextStep);
+              } else {
+                liveTextStep.text = parsedBody;
+              }
+            }
+            assistantMsg._streamingTools = liveTools;
+            syncAssistantTextFromSteps(assistantMsg);
+            bubble.innerHTML = renderAssistantBubbleContent(assistantMsg, msgIndex);
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+          };
+
+          const hasSucceededCodeRun = assistantMsg.toolExecutions.some((ex) => ex?.tool === "code_compiler" && ex.status === "done");
+          // Cap intermediate tool-calling rounds to 450 tokens so slow mobile GPUs stay well under per-request timeouts
+          // if the model starts writing an essay instead of calling code_compiler directly.
+          const roundMaxTokens = (tools.length > 0 && round > 0 && !hasSucceededCodeRun)
+            ? Math.min(params.maxTokens, 450)
+            : null;
 
           const res = await streamSingleCompletion(
             profile,
             apiMessages,
             tools,
             currentAbort.signal,
-            (streamContent, streamReasoning) => {
-              assistantMsg.content = baseContent ? `${baseContent}\n\n${streamContent}` : streamContent;
-              assistantMsg.reasoning = baseReasoning ? `${baseReasoning}\n\n${streamReasoning}` : streamReasoning;
-              if (streamReasoning) assistantMsg.thinkSeconds = (performance.now() - thinkStart) / 1000;
-              bubble.innerHTML = renderAssistantBubbleContent(assistantMsg);
-              messagesEl.scrollTop = messagesEl.scrollHeight;
+            updateLiveSteps,
+            roundTemp,
+            (statusMsg) => {
+              assistantMsg.stats = statusMsg;
+              statsSpan.textContent = statusMsg;
             },
-            roundTemp
+            roundMaxTokens
           );
+          lastRoundResult = res;
+          delete assistantMsg._streamingTools;
 
-          assistantMsg.content = baseContent ? `${baseContent}\n\n${res.content}` : res.content;
-          assistantMsg.reasoning = baseReasoning ? `${baseReasoning}\n\n${res.reasoning}` : res.reasoning;
+          // Fallback: extract text-leaked tool calls (e.g. Gemma <|tool_call> or <tool_call>) if structured tool_calls is empty
+          let effectiveContent = res.content;
+          let effectiveToolCalls = res.toolCalls || [];
+          let usedTextToolFallback = false;
+          let recoveredFromFcError = false;
+          let autoRetryFcParse = false;
+
+          if (effectiveToolCalls.length === 0 && tools.length > 0 && effectiveContent) {
+            const extracted = extractTextToolCalls(effectiveContent, toolMap);
+            if (extracted.toolCalls.length > 0) {
+              effectiveToolCalls = extracted.toolCalls;
+              effectiveContent = extracted.cleanedText;
+              usedTextToolFallback = true;
+            }
+          }
+
+          // Recover from Gemma 4 / LiteRT-LM Status Code 3 FC tool-call parse errors instead of aborting
+          if (res.proxyError && tools.length > 0 && isRecoverableToolParseError(res.proxyError)) {
+            const salvaged = salvageToolCallsFromFcError(res.proxyError, toolMap);
+            if (salvaged.length > 0) {
+              effectiveToolCalls = salvaged;
+              recoveredFromFcError = true;
+            } else if (fcRecoveriesUsed < 2 && round + 1 < params.maxMcpRounds) {
+              autoRetryFcParse = true;
+            }
+          }
+
+          // Finalize this round's thinking/text steps
+          const { reasoning: finalThink, body: finalBody } = splitThinking(effectiveContent || "", res.reasoning || "");
+          if (finalThink) {
+            if (!liveThinkStep) {
+              liveThinkStep = { type: "thinking", text: finalThink, seconds: (performance.now() - thinkStart) / 1000 };
+              assistantMsg.steps.push(liveThinkStep);
+            } else {
+              liveThinkStep.text = finalThink;
+            }
+          }
+          if (finalBody) {
+            if (!liveTextStep) {
+              liveTextStep = { type: "text", text: finalBody };
+              assistantMsg.steps.push(liveTextStep);
+            } else {
+              liveTextStep.text = finalBody;
+            }
+          } else if (liveTextStep && !finalBody) {
+            // Text was entirely a stripped fallback tool call
+            const idx = assistantMsg.steps.indexOf(liveTextStep);
+            if (idx >= 0) assistantMsg.steps.splice(idx, 1);
+            liveTextStep = null;
+          }
+          syncAssistantTextFromSteps(assistantMsg);
+
           if (firstTtft === null) firstTtft = res.ttftSec;
-          totalCompTokens += res.usage?.completion_tokens || res.chunks;
+          const roundCompTokens = res.usage?.completion_tokens || res.chunks;
+          totalCompTokens += roundCompTokens;
           totalDecodeSec += res.decodeSec;
           if (res.timings) lastTimings = res.timings;
 
-          // If no tool calls, finalize URL grounding repair & render
-          if (!res.toolCalls || res.toolCalls.length === 0) {
-            if (assistantMsg.toolExecutions.length > 0) {
-              const { text: repairedText, repairedMap } = repairTextUrlsFromTools(
-                assistantMsg.content,
-                assistantMsg.toolExecutions
-              );
-              assistantMsg.content = repairedText;
-              assistantMsg.repairedUrls = repairedMap;
-            }
-            bubble.innerHTML = renderAssistantBubbleContent(assistantMsg);
+          const isTimeoutInterruption =
+            !recoveredFromFcError &&
+            !autoRetryFcParse &&
+            Boolean(res.proxyError) &&
+            /\btimeout\b/i.test(res.proxyError);
+          const autoRetryTimeout =
+            isTimeoutInterruption &&
+            tools.length > 0 &&
+            timeoutRecoveriesUsed < 1 &&
+            round + 1 < params.maxMcpRounds;
+
+          const roundDiag = {
+            round: assistantMsg.diagnostics.rounds.length + 1,
+            finishReason: recoveredFromFcError
+              ? "tool_calls"
+              : (res.finishReason || (res.streamInterrupted ? "interrupted" : (res.receivedDone ? "done" : "unknown"))),
+            receivedDone: res.receivedDone,
+            proxyError: res.proxyError,
+            statusNote: recoveredFromFcError
+              ? "Recovered tool call from FC parse error"
+              : autoRetryFcParse
+              ? `FC parse error (auto-retrying): ${res.proxyError}`
+              : autoRetryTimeout
+              ? `Timeout (auto-retrying concisely): ${res.proxyError}`
+              : null,
+            streamInterrupted: res.streamInterrupted,
+            contentChars: finalBody.length,
+            toolCallCount: effectiveToolCalls.length,
+            usedTextToolFallback,
+            recoveredFromFcError,
+            promptTokens: res.usage?.prompt_tokens ?? null,
+            completionTokens: roundCompTokens,
+            ttftSec: Number(res.ttftSec.toFixed(2)),
+            decodeSec: Number(res.decodeSec.toFixed(2))
+          };
+          assistantMsg.diagnostics.rounds.push(roundDiag);
+
+          if (autoRetryTimeout) {
+            timeoutRecoveriesUsed++;
+            assistantMsg.steps.push({
+              type: "note",
+              level: "info",
+              text: "Response timed out mid-explanation — prompting the model to call the tool concisely now…"
+            });
+            bubble.innerHTML = renderAssistantBubbleContent(assistantMsg, msgIndex);
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+
+            apiMessages.push({
+              role: "user",
+              content: hasSucceededCodeRun
+                ? "Your previous response timed out because it was too long. Reply briefly with ONLY the final fenced code block and the verified output."
+                : "Your previous response timed out because you wrote too much explanation before running code. Do NOT write any explanation—immediately call code_compiler now using language \"py\" (Python 3) with a short (<20 lines), comment-free script and sample test cases."
+            });
+            continue;
+          }
+
+          if (autoRetryFcParse) {
+            fcRecoveriesUsed++;
+            prevRoundHadError = true;
+            consecutiveErrors++;
+            assistantMsg.steps.push({
+              type: "note",
+              level: "info",
+              text: "Model emitted a malformed tool call — automatically retrying cleanly…"
+            });
+            bubble.innerHTML = renderAssistantBubbleContent(assistantMsg, msgIndex);
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+
+            if (finalBody) apiMessages.push({ role: "assistant", content: finalBody });
+            apiMessages.push({
+              role: "user",
+              content:
+                "Your previous tool call failed to parse due to a syntax glitch in the tool call format. " +
+                "Please invoke the tool again cleanly: keep the code concise, properly indented with \\n newlines, " +
+                "and put small sample test cases directly inside the script so you do not need complex stdin arguments."
+            });
+            continue;
+          }
+
+          // Surface non-recoverable proxy/stream interruption immediately
+          if (!recoveredFromFcError && (res.proxyError || res.streamInterrupted)) {
+            assistantMsg.diagnostics.stopReason = res.proxyError ? "proxy_error" : "interrupted";
+            assistantMsg.diagnostics.lastError = res.proxyError || "Stream closed without [DONE] or finish_reason";
+            assistantMsg.stopBanner = {
+              level: "error",
+              reason: assistantMsg.diagnostics.stopReason,
+              text: res.proxyError
+                ? `Stream interrupted: ${res.proxyError.slice(0, 260)}${res.proxyError.length > 260 ? "…" : ""}`
+                : "Stream ended unexpectedly before completion ([DONE] / finish_reason missing)."
+            };
+            bubble.innerHTML = renderAssistantBubbleContent(assistantMsg, msgIndex);
             break;
           }
 
-          // Append assistant message with tool_calls to transient API conversation
+          // If no tool calls, check whether generation truncated, stalled after promising a tool run, or completed cleanly
+          if (effectiveToolCalls.length === 0) {
+            if (assistantMsg.toolExecutions.length > 0 && liveTextStep?.text) {
+              const { text: repairedText, repairedMap } = repairTextUrlsFromTools(
+                liveTextStep.text,
+                assistantMsg.toolExecutions
+              );
+              liveTextStep.text = repairedText;
+              liveTextStep.repairedUrls = repairedMap;
+              assistantMsg.repairedUrls = { ...(assistantMsg.repairedUrls || {}), ...repairedMap };
+              syncAssistantTextFromSteps(assistantMsg);
+            }
+
+            if (res.finishReason === "length") {
+              if (roundMaxTokens !== null && autoNudgesUsed < 2 && round + 1 < params.maxMcpRounds) {
+                autoNudgesUsed++;
+                assistantMsg.steps.push({
+                  type: "note",
+                  level: "info",
+                  text: "Model wrote a long explanation before calling a tool — prompting it to call code_compiler directly…"
+                });
+                bubble.innerHTML = renderAssistantBubbleContent(assistantMsg, msgIndex);
+                messagesEl.scrollTop = messagesEl.scrollHeight;
+                apiMessages.push({
+                  role: "user",
+                  content: "Stop explaining and immediately call code_compiler now using language \"py\" (Python 3) with a short (<20 lines), comment-free script and sample test cases."
+                });
+                continue;
+              }
+              assistantMsg.diagnostics.stopReason = "length";
+              assistantMsg.stopBanner = {
+                level: "warn",
+                reason: "length",
+                text: `Output stopped early because it hit Max Tokens (${roundMaxTokens || params.maxTokens}) or the model's context limit.`
+              };
+              bubble.innerHTML = renderAssistantBubbleContent(assistantMsg, msgIndex);
+              break;
+            }
+
+            const lastCodeExec = [...assistantMsg.toolExecutions].reverse().find((ex) => ex?.tool === "code_compiler");
+            const unfulfilled = looksLikeUnfulfilledToolPromise(finalBody, assistantMsg.toolExecutions);
+            const missingFinalOutput =
+              assistantMsg.toolExecutions.length > 0 &&
+              (!finalBody || unfulfilled);
+
+            // Detect small-model "intent without action" or dangling intro ("Here is the final code and the result:")
+            if (
+              tools.length > 0 &&
+              (round > 0 || assistantMsg.toolExecutions.length > 0) &&
+              autoNudgesUsed < 2 &&
+              round + 1 < params.maxMcpRounds &&
+              missingFinalOutput
+            ) {
+              autoNudgesUsed++;
+              const needsToolFix = lastCodeExec && lastCodeExec.status === "error";
+              assistantMsg.steps.push({
+                type: "note",
+                level: "info",
+                text: needsToolFix
+                  ? "Model stopped before running the fixed code — prompting it to execute code_compiler now…"
+                  : "Model stopped before outputting the final code/result — prompting it to complete the answer…"
+              });
+              bubble.innerHTML = renderAssistantBubbleContent(assistantMsg, msgIndex);
+              messagesEl.scrollTop = messagesEl.scrollHeight;
+
+              if (finalBody) apiMessages.push({ role: "assistant", content: finalBody });
+              apiMessages.push({
+                role: "user",
+                content: needsToolFix
+                  ? "Do not stop or claim the fix is complete yet. Call code_compiler now with clean, properly indented code (consistent variable names, self-contained test case) so we can verify exit_code 0, then show the working code and output."
+                  : "You stopped before outputting the final solution. Provide the complete working code in a fenced markdown code block and state the exact verified program output."
+              });
+              prevRoundHadError = Boolean(needsToolFix);
+              if (needsToolFix) consecutiveErrors++;
+              continue;
+            }
+
+            if (missingFinalOutput || (prevRoundHadError && unfulfilled)) {
+              assistantMsg.diagnostics.stopReason = "stalled";
+              assistantMsg.stopBanner = {
+                level: "warn",
+                reason: "stalled",
+                text: "Model finished without completing tool execution or outputting the final code and result (finish_reason: stop)."
+              };
+            } else {
+              assistantMsg.diagnostics.stopReason = res.finishReason || "stop";
+              assistantMsg.stopBanner = null;
+            }
+            bubble.innerHTML = renderAssistantBubbleContent(assistantMsg, msgIndex);
+            break;
+          }
+
+          // Append assistant message with sanitized content + tool_calls to transient API conversation
           apiMessages.push({
             role: "assistant",
-            content: res.content || null,
-            tool_calls: res.toolCalls
+            content: finalBody || "",
+            tool_calls: effectiveToolCalls
           });
 
+          executedToolOnLastRound = true;
+          prevRoundHadError = false;
+
           // Execute each requested tool call (with approval unless server Auto-Approve is ON)
-          for (const tc of res.toolCalls) {
-            const fnName = tc.function?.name || "";
-            const mapped = toolMap.get(fnName);
-            let parsedArgs = {};
-            try {
-              parsedArgs = tc.function?.arguments ? JSON.parse(tc.function.arguments) : {};
-            } catch {
-              parsedArgs = { _raw: tc.function?.arguments || "" };
-            }
+          for (const tc of effectiveToolCalls) {
+            const rawFnName = tc.function?.name || "";
+            const { safeName: fnName, mapped } = resolveMappedTool(rawFnName, toolMap);
+            const parsedResult = tryParseToolArguments(tc.function?.arguments);
 
             const execEntry = {
               id: tc.id,
+              fnName: fnName || rawFnName,
               server: mapped?.server || "unknown",
-              tool: mapped?.tool || fnName,
-              arguments: parsedArgs,
-              status: mapped?.autoApprove ? "running" : "pending",
+              tool: mapped?.tool || rawFnName,
+              arguments: parsedResult.ok ? parsedResult.args : { _raw: parsedResult.raw || "" },
+              jsonRepaired: Boolean(parsedResult.repaired),
+              status: !parsedResult.ok || !mapped ? "error" : (mapped.autoApprove ? "running" : "pending"),
               resultText: undefined,
               elapsedMs: 0
             };
             const execIdx = assistantMsg.toolExecutions.push(execEntry) - 1;
-            bubble.innerHTML = renderAssistantBubbleContent(assistantMsg);
+            assistantMsg.steps.push({ type: "tool", execIndex: execIdx });
+            bubble.innerHTML = renderAssistantBubbleContent(assistantMsg, msgIndex);
             messagesEl.scrollTop = messagesEl.scrollHeight;
 
             let toolResultStr = "";
             if (!mapped) {
               execEntry.status = "error";
-              execEntry.resultText = `Unknown or disabled MCP tool: ${fnName}`;
+              execEntry.resultText = `Unknown or disabled MCP tool: ${rawFnName}`;
               toolResultStr = execEntry.resultText;
+              prevRoundHadError = true;
+            } else if (!parsedResult.ok) {
+              execEntry.status = "error";
+              execEntry.resultText =
+                `Malformed JSON in tool arguments (${parsedResult.error}). ` +
+                `Please retry calling ${fnName} with valid JSON (escape all newlines inside strings as \\n).`;
+              toolResultStr = execEntry.resultText;
+              prevRoundHadError = true;
             } else {
               let approved = mapped.autoApprove;
               if (!approved) {
@@ -2376,9 +4104,10 @@
                 execEntry.status = "denied";
                 execEntry.resultText = "Tool execution denied by user.";
                 toolResultStr = execEntry.resultText;
+                prevRoundHadError = true;
               } else {
                 execEntry.status = "running";
-                bubble.innerHTML = renderAssistantBubbleContent(assistantMsg);
+                bubble.innerHTML = renderAssistantBubbleContent(assistantMsg, msgIndex);
                 try {
                   const callRes = await fetch("/api/mcp/call", {
                     method: "POST",
@@ -2387,52 +4116,103 @@
                     body: JSON.stringify({
                       server: mapped.server,
                       tool: mapped.tool,
-                      arguments: parsedArgs
+                      arguments: parsedResult.args
                     })
                   });
                   const callData = await callRes.json();
                   if (!callRes.ok || callData.error) {
                     execEntry.status = "error";
                     execEntry.resultText = callData.error || `HTTP ${callRes.status}`;
+                    prevRoundHadError = true;
                   } else {
                     execEntry.status = callData.isError ? "error" : "done";
                     execEntry.resultText = callData.text;
                     execEntry.elapsedMs = callData.elapsedMs;
+                    if (callData.isError) prevRoundHadError = true;
                   }
                   toolResultStr = execEntry.resultText;
                 } catch (err) {
                   execEntry.status = "error";
                   execEntry.resultText = String(err.message || err);
                   toolResultStr = execEntry.resultText;
+                  prevRoundHadError = true;
                 }
               }
             }
 
-            bubble.innerHTML = renderAssistantBubbleContent(assistantMsg);
+            bubble.innerHTML = renderAssistantBubbleContent(assistantMsg, msgIndex);
             messagesEl.scrollTop = messagesEl.scrollHeight;
+            let contextToolStr = toolResultStr;
+            if (mapped?.tool === "code_compiler") {
+              const langKey = String(parsedResult.ok ? (parsedResult.args?.language || "") : "").trim().toLowerCase();
+              if (execEntry.status === "error" && langKey) {
+                failedCodeLangCounts[langKey] = (failedCodeLangCounts[langKey] || 0) + 1;
+                if (failedCodeLangCounts[langKey] >= 2 && langKey !== "py" && langKey !== "python" && langKey !== "python3") {
+                  contextToolStr += `\n[Hint: code_compiler failed ${failedCodeLangCounts[langKey]} times in "${langKey}". Switch to language "py" (Python 3) with a short (<20 lines), comment-free script and sample test cases.]`;
+                }
+              } else if (execEntry.status === "done" && langKey) {
+                failedCodeLangCounts[langKey] = 0;
+              }
+            }
+            const contextLimit = mapped?.tool === "code_compiler" ? 1600 : 1200;
             apiMessages.push({
               role: "tool",
               tool_call_id: tc.id,
-              content: toolResultStr
+              name: fnName || rawFnName,
+              content: truncateForContext(contextToolStr, contextLimit)
             });
+          }
+
+          if (prevRoundHadError) consecutiveErrors++;
+          else consecutiveErrors = 0;
+
+          // If this was the final allowed round and we just executed tools, pause clearly with Continue option
+          if (round === params.maxMcpRounds - 1 && executedToolOnLastRound) {
+            assistantMsg.diagnostics.stopReason = "max_rounds";
+            assistantMsg.stopBanner = {
+              level: "warn",
+              reason: "max_rounds",
+              text: `Paused after reaching Max MCP Tool Rounds (${params.maxMcpRounds}). Click Continue to let the model inspect the tool output and proceed.`
+            };
+            bubble.innerHTML = renderAssistantBubbleContent(assistantMsg, msgIndex);
           }
         }
 
         const tps = lastTimings?.predicted_per_second || (totalCompTokens / Math.max(totalDecodeSec, 0.001));
         const prefillStr = lastTimings?.prompt_per_second ? ` · prefill ${lastTimings.prompt_per_second.toFixed(1)} tok/s` : "";
-        assistantMsg.stats = `${totalCompTokens} tok · ${tps.toFixed(1)} tok/s · TTFT ${(firstTtft || 0).toFixed(2)}s${prefillStr}`;
+        const stopTag = assistantMsg.diagnostics.stopReason && assistantMsg.diagnostics.stopReason !== "stop"
+          ? ` · ${assistantMsg.diagnostics.stopReason}`
+          : "";
+        assistantMsg.stats = `${totalCompTokens} tok · ${tps.toFixed(1)} tok/s · TTFT ${(firstTtft || 0).toFixed(2)}s${prefillStr}${stopTag}`;
         statsSpan.textContent = assistantMsg.stats;
         $("last-run-stats").textContent = assistantMsg.stats;
       } catch (err) {
+        delete assistantMsg._streamingTools;
         if (err.name === "AbortError") {
+          assistantMsg.diagnostics.stopReason = "aborted";
+          assistantMsg.stopBanner = {
+            level: "info",
+            reason: "aborted",
+            text: "Generation stopped by user."
+          };
           assistantMsg.stats = "Stopped";
+          bubble.innerHTML = renderAssistantBubbleContent(assistantMsg, msgIndex);
         } else {
+          assistantMsg.diagnostics.stopReason = "error";
+          assistantMsg.diagnostics.lastError = err.message;
+          assistantMsg.steps.push({ type: "note", level: "error", text: `Error: ${err.message}` });
           assistantMsg.content += `\n\n> **Error:** ${err.message}`;
+          assistantMsg.stopBanner = {
+            level: "error",
+            reason: "error",
+            text: `Request failed: ${err.message}`
+          };
           assistantMsg.stats = "Failed";
-          bubble.innerHTML = renderAssistantBubbleContent(assistantMsg);
+          bubble.innerHTML = renderAssistantBubbleContent(assistantMsg, msgIndex);
         }
         statsSpan.textContent = assistantMsg.stats;
       } finally {
+        delete assistantMsg._streamingTools;
         currentAbort = null;
         sendBtn.hidden = false;
         stopBtn.hidden = true;
@@ -2441,6 +4221,35 @@
         pollHealth();
         inputEl.focus();
       }
+    }
+
+    function continueAssistantTurn(msgIndex) {
+      if (currentAbort) return;
+      const chat = getActiveChat();
+      if (!chat) return;
+      const msg = chat.messages[msgIndex];
+      if (!msg || msg.role !== "assistant") return;
+
+      // Locate existing DOM nodes for this message so continuation appends cleanly into the same bubble
+      const wraps = messagesEl.querySelectorAll(".msg-wrap");
+      const wrap = wraps[msgIndex];
+      if (!wrap) return;
+      const statsSpan = wrap.querySelector(".msg-stats") || wrap.querySelector(".msg-meta span");
+      const bubble = wrap.querySelector(".msg-bubble");
+      if (!bubble) return;
+
+      const reason = msg.stopBanner?.reason || msg.diagnostics?.stopReason || "stop";
+      let promptText = null;
+      if (reason === "max_rounds") {
+        // Tool output is already the last message; resume directly without a synthetic user message
+        promptText = null;
+      } else if (reason === "length" || reason === "interrupted" || reason === "proxy_error") {
+        promptText = "Continue exactly from where your previous response stopped.";
+      } else {
+        promptText = "Continue and complete the next step now. If you need to test or run code, invoke the tool call directly (escaping newlines inside JSON strings as \\n) and show the results.";
+      }
+
+      runAssistantTurn(chat, { msg, msgIndex, statsSpan, bubble, promptText });
     }
 
     // -----------------------------------------------------------------------
@@ -2483,6 +4292,13 @@
       updateContextEstimate();
 
       await runAssistantTurn(chat);
+    });
+
+    messagesEl.addEventListener("click", (event) => {
+      const btn = event.target.closest("button[data-continue-msg]");
+      if (!btn || currentAbort) return;
+      const idx = Number(btn.dataset.continueMsg);
+      if (!Number.isNaN(idx)) continueAssistantTurn(idx);
     });
 
     stopBtn.addEventListener("click", () => currentAbort?.abort());
@@ -2781,7 +4597,14 @@
         activeProfileId = localStorage.getItem(STORAGE_ACTIVE_PROFILE) || profiles[0].id;
       }
 
-      params = { ...DEFAULT_PARAMS, ...safeRead(STORAGE_PARAMS, {}) };
+      const savedParams = safeRead(STORAGE_PARAMS, {});
+      params = { ...DEFAULT_PARAMS, ...savedParams };
+      // One-time migration: bump old default maxMcpRounds (5) to 8 so multi-step search+code+verify turns don't pause early
+      if (!savedParams._v2 && Number(savedParams.maxMcpRounds) === 5) {
+        params.maxMcpRounds = DEFAULT_PARAMS.maxMcpRounds;
+        params._v2 = true;
+        saveParams();
+      }
       chats = safeRead(STORAGE_CHATS, []);
       if (!Array.isArray(chats)) chats = [];
       activeChatId = chats[0]?.id || null;
@@ -2792,7 +4615,10 @@
       renderMessages();
 
       await Promise.all([discoverModels(), pollHealth(), loadMcpServers()]);
-      setInterval(pollHealth, 6000);
+      setInterval(() => {
+        // Avoid concurrent /health requests against single-threaded mobile inference servers while streaming
+        if (!currentAbort) pollHealth();
+      }, 6000);
     }
 
     init();
